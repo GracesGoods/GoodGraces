@@ -12,6 +12,11 @@ npm start
 
 Then open http://localhost:3000. There is nothing to install first. Press Ctrl+C to stop.
 
+## Put it online
+
+`.github/workflows/pages.yml` puts the `public` folder on GitHub Pages every time the main branch changes.
+It needs one setting, once: in the repository's **Settings > Pages**, set **Source** to **GitHub Actions**.
+
 ## Change how it looks
 
 - **Colors, fonts, brightness, speeds and pauses:** `public/css/settings.css`
