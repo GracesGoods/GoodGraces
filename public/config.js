@@ -9,6 +9,18 @@ export default {
   sign: true,
   sky: true,
   spookyMessages: true,
+  fire: true,
+
+  // Outside the windows: "live" follows the weather in Salem. To see something
+  // else, describe it: "clear", "partly cloudy", "cloudy", "fog", "light snow", or
+  // "heavy rain and fog".
+  weather: 'live',
+
+  // The chameleons' Santa hats: "december", "on" or "off".
+  santaHats: 'december',
+
+  // The elf on the shelf: "december", "on" or "off".
+  elf: 'december',
 
   // Go straight from the candle lighting to the spooky messages.
   skipGreeting: false,
@@ -22,6 +34,6 @@ export default {
   visitor: 'none',
 
   // Pretend it is another moment, such as "2026-10-31T20:00:00-04:00".
-  // Affects the greeting and the moon.
+  // Affects the greeting, the moon, the Santa hats, the elf and the booking dates.
   pretendNow: '',
 };

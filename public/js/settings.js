@@ -19,7 +19,7 @@ export function cssText(name) {
 
 export const cssNumber = (name) => parseFloat(cssText(name));
 
-/** A time setting in milliseconds. Browsers may rewrite 0.05s as .05s or 50ms. */
+/** A time setting in milliseconds. Browsers may rewrite 0.08s as .08s or 80ms. */
 export function cssTime(name) {
   const text = cssText(name);
   return parseFloat(text) * (text.endsWith('ms') ? 1 : 1000);

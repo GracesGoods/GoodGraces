@@ -10,6 +10,11 @@
   font-display: block;
 }
 @font-face {
+  font-family: "IM Fell English SC";
+  src: url("../fonts/im-fell-english-sc.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
   font-family: "Yellowtail";
   src: url("../fonts/yellowtail.woff2") format("woff2");
   font-display: block;
@@ -18,7 +23,7 @@
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 
 /* The stage always fills the window. Its layers, back to front:
-   sky, room, beam, sign, string lights, darkness, candlelit table, flame, words. */
+   sky, room, beam, string lights, signs, darkness, candlelit table, flame, words, tarot card. */
 #stage {
   position: fixed; top: 0; right: 0; bottom: 0; left: 0;
   overflow: hidden;
@@ -27,6 +32,10 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 }
 #stage > *, #stage img { position: absolute; }
 #stage img { display: block; max-width: none; }
+#stage img:not([src]) { display: none; } /* not loaded, such as the Santa hats outside December */
+
+/* Only the room itself takes clicks. */
+#stage > canvas, #tree, #fog, #weather, #vines, #fire-front, #elf, #lamps, #beam, #candlelight, #flame-glow, #greeting, #spooky, #palm-neon, #tongue, #dragonfly { pointer-events: none; }
 
 /* Everything is painted beneath this from the start, so removing it lights the
    whole room within a single frame. */
@@ -43,24 +52,247 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   width: calc(100% + var(--tile));
   animation: drift var(--drift-time) linear infinite paused;
 }
+/* The weather sets how much of these shows, from 0 to 1. */
+.clouds, #fog { transition: opacity 3s; }
+#clouds-far, #clouds-near { opacity: var(--clouds-now, 1); }
+#overcast { opacity: calc(var(--overcast-now, 0) * var(--overcast-thickness)); background-color: var(--overcast-color); }
+#fog {
+  left: 0; width: 100%; overflow: hidden; opacity: calc(var(--fog-now, 0) * var(--fog-thickness));
+  background: linear-gradient(transparent, var(--fog-color) 85%);
+}
+#fog-bank { position: absolute; }
 @keyframes drift { from { transform: translateX(calc(-1 * var(--tile))); } to { transform: none; } }
 #witch { top: 0; left: 0; display: none; }
 #witch svg { display: block; width: 100%; height: 100%; }
 
+/* Snow and rain. Each layer is one tile larger than the window band, and slides by one tile. */
+#weather { left: 0; width: 100%; overflow: hidden; }
+#weather div { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+#weather div div {
+  top: calc(-1 * var(--tile)); left: calc(-1 * var(--tile)); right: calc(-1 * var(--tile));
+  background-size: var(--tile) var(--tile);
+  animation: fall var(--fall-time) linear infinite paused;
+}
+#weather.rain > div { transform: skewX(6deg); }
+#weather.snow > div { animation: sway var(--sway-time) ease-in-out infinite alternate paused; }
+.lit #weather div { animation-play-state: running; }
+@keyframes fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--tile), 0); } }
+@keyframes sway { from { transform: translate3d(-9px, 0, 0); } to { transform: translate3d(9px, 0, 0); } }
+
+/* Lamp */
+#lamps { top: 0; left: 0; opacity: var(--lamp-brightness); }
+#lamps i { position: absolute; border-radius: 50%; color: var(--lamp-glow-color); background: radial-gradient(closest-side, currentColor, transparent); }
+
+/* Information sections */
+.section {
+  top: 0; right: 0; bottom: 0; left: 0; overflow-x: hidden; overflow-y: auto; outline: 0; cursor: pointer;
+  display: flex; -webkit-overflow-scrolling: touch;
+  visibility: hidden; opacity: 0;
+  transition: opacity var(--section-fade-time), visibility 0s var(--section-fade-time);
+}
+.section.open { visibility: visible; opacity: 1; transition-delay: 0s; }
+.section::before { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #000; opacity: var(--section-room-dim); }
+.section > div {
+  position: relative; width: min(86vw, 34em); margin: auto; padding: 5vh 0;
+  font: clamp(16px, 0.6vw + 0.9vh + 5px, 28px)/1.5 var(--section-font);
+  color: var(--section-text-color);
+}
+.section h2 { margin: 0 0 0.5em; text-align: center; font-size: 2em; line-height: 1.1; font-weight: 400; color: var(--section-title-color); }
+.section p { margin: 0 0 0.8em; }
+#about-grace > div { width: auto; text-align: center; }
+#about-grace p { margin: 0.7em 0 0; font-size: 1.7em; line-height: 1.1; color: var(--section-title-color); }
+.frame {
+  display: inline-block; padding: 14px; background: var(--frame-color);
+  background-image: linear-gradient(135deg, rgba(255, 240, 190, 0.65), rgba(60, 30, 0, 0.35) 30%, rgba(255, 235, 180, 0.45) 52%, rgba(60, 30, 0, 0.5) 78%, rgba(255, 240, 190, 0.35));
+  border-radius: 4px;
+  box-shadow: 0 12px 50px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(50, 25, 0, 0.55), inset 0 0 0 5px rgba(255, 235, 180, 0.35);
+}
+#stage .frame img { position: static; width: auto; height: auto; max-width: min(76vw, 620px); max-height: 66vh; box-shadow: 0 0 0 3px #2a1808; }
+
+/* Booking */
+#booking { cursor: default; }
+#booking > div {
+  box-sizing: border-box; width: min(94vw, 30em); padding: 1.4em 1.5em 1em; text-align: center;
+  font-size: clamp(16px, 0.5vw + 0.5vh + 8px, 22px); line-height: 1.35;
+  background: var(--booking-panel-color); border: 1px solid var(--booking-line-color); border-radius: 10px;
+}
+#booking h2 { margin: 0 0 0.6em; font-size: 1.7em; outline: 0; }
+#booking .step, #booking .note { margin: 0; font-size: 0.85em; opacity: 0.75; }
+#booking .step { min-height: 1.35em; }
+#booking .note { margin-top: 1.1em; }
+#booking .chosen { margin: 0.8em 0; }
+#booking button, #booking input {
+  margin: 0; font: inherit; color: inherit; border: 1px solid var(--booking-line-color); border-radius: 6px; background: transparent;
+  -webkit-appearance: none; appearance: none;
+}
+#booking button { cursor: pointer; }
+#booking button:disabled { opacity: 0.3; cursor: default; }
+#booking button:focus-visible, #booking input:focus { outline: 2px solid var(--section-title-color); outline-offset: 1px; }
+#booking .close { position: absolute; z-index: 1; top: 6px; right: 6px; width: 44px; height: 44px; padding: 0; border: 0; font-size: 1.7em; line-height: 1; }
+#booking .pick[aria-pressed="true"] { background: var(--booking-pick-color); border-color: var(--section-title-color); }
+@media (hover: hover) { #booking .pick:not(:disabled):hover { border-color: var(--section-title-color); } }
+#booking .readings button { display: block; width: 100%; margin-bottom: 0.6em; padding: 0.7em 1em; text-align: left; }
+#booking .readings strong { font-size: 1.2em; font-weight: 400; color: var(--section-title-color); }
+#booking .readings span { float: right; }
+#booking .readings em { display: block; }
+#booking .month { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4em; }
+#booking .month button { width: 44px; height: 44px; padding: 0; font-size: 1.5em; line-height: 1; }
+#booking .calendar { display: grid; grid-template-columns: repeat(7, 1fr); grid-gap: 4px; }
+#booking .calendar b { font-weight: 400; opacity: 0.7; }
+#booking .day { min-height: 44px; padding: 3px 0; line-height: 1.1; }
+#booking .moon { display: block; }
+#booking .moon svg { display: block; width: 15px; height: 15px; margin: 2px auto 0; fill: var(--booking-moon-color); }
+#booking .moon circle { fill: rgba(255, 255, 255, 0.13); }
+#booking .times { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 -4px; }
+#booking .times button { min-height: 44px; margin: 3px; padding: 0 0.55em; }
+#booking label { display: block; margin-bottom: 0.8em; text-align: left; }
+#booking input {
+  display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: 0.2em; padding: 0 0.6em;
+  background: rgba(255, 255, 255, 0.07); -webkit-user-select: text; user-select: text;
+}
+#booking .reserve { width: 100%; min-height: 48px; background: var(--booking-pick-color); }
+#booking .back { min-height: 44px; margin-top: 0.8em; padding: 0 1.2em; }
+
+/* Hanging signs. --k grows and shrinks the details along with the boards. */
+#signs { top: 0; left: 0; visibility: hidden; }
+.lit #signs { visibility: visible; }
+.board, .drop, .chain, .wood { position: absolute; }
+.board { display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; text-decoration: none; -webkit-appearance: none; appearance: none; }
+.board[hidden], .chain[hidden] { display: none; }
+button.board, a.board { cursor: pointer; }
+.board:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.drop { transform-style: preserve-3d; }
+.drop .board { transform-origin: 50% 0; will-change: transform; -webkit-backface-visibility: visible; backface-visibility: visible; }
+.chain { background-repeat: repeat-y; }
+.wood {
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: calc(4px * var(--k));
+  background: var(--grain) var(--board-color);
+  box-shadow:
+    inset 0 calc(1.5px * var(--k)) 0 rgba(255, 215, 165, 0.28),
+    inset 0 calc(-3px * var(--k)) calc(2px * var(--k)) rgba(0, 0, 0, 0.55),
+    inset 0 0 calc(14px * var(--k)) rgba(0, 0, 0, 0.45),
+    0 calc(3px * var(--k)) calc(7px * var(--k)) rgba(0, 0, 0, 0.55);
+}
+.wood::before {                    /* painted line around the edge */
+  content: ""; position: absolute;
+  top: calc(5px * var(--k)); right: calc(5px * var(--k)); bottom: calc(6px * var(--k)); left: calc(5px * var(--k));
+  border: calc(1.2px * var(--k)) solid var(--board-trim-color); border-radius: calc(2px * var(--k)); opacity: 0.75;
+}
+.wood::after {                     /* darkens a board as it tips toward the floor */
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  border-radius: inherit; background: #000; opacity: var(--shade, 0);
+}
+.words {
+  position: absolute; text-align: center; white-space: nowrap;
+  font-family: var(--board-font); font-weight: 400; line-height: 1.02;
+  color: var(--board-text-color); text-shadow: 0 0.05em 0.04em rgba(0, 0, 0, 0.8);
+}
+.words span { display: block; }
+
+/* Horoscope wheel */
+#wheel { padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; visibility: hidden; -webkit-appearance: none; appearance: none; }
+.lit #wheel { visibility: visible; }
+#wheel:focus-visible { outline: 3px solid #fff; }
+#wheel-disc, #wheel-disc img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#wheel-disc { will-change: transform; }
+#wheel-glow {
+  opacity: 0;
+  filter: drop-shadow(0 0 2px var(--wheel-glow-color)) drop-shadow(0 0 5px var(--wheel-glow-color)) drop-shadow(0 0 14px var(--wheel-glow-color));
+}
+#wheel-glow.glowing { animation: symbol-glow var(--wheel-glow-time) ease-in-out; }
+@keyframes symbol-glow { 0%, 100% { opacity: 0; } 15%, 65% { opacity: 1; } }
+
+/* Palm reader's neon sign */
+#palm-neon {
+  opacity: var(--palm-brightness);
+  filter: drop-shadow(0 0 3px var(--palm-color)) drop-shadow(0 0 12px var(--palm-color));
+}
+
+/* Chameleons, the dog, and the dragonfly */
+.critter { overflow: hidden; padding: 0; border: 0; background: none; cursor: pointer; visibility: hidden; -webkit-appearance: none; appearance: none; }
+.lit .critter { visibility: visible; }
+.critter:focus-visible { outline: 2px solid #fff; }
+#candlelight img { top: 0; left: 0; width: 100%; height: 100%; }
+.critter img { top: 0; left: 0; height: 100%; }
+#table-chameleon span { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#shelf-chameleon { top: 0; left: 0; }
+#tongue { top: 0; left: 0; width: 100%; height: 100%; display: none; }
+#tongue line { stroke: var(--tongue-color); stroke-linecap: round; }
+#tongue circle { fill: var(--tongue-color); }
+#dragonfly { top: 0; left: 0; display: none; overflow: visible; }
+#dragonfly .tail, #dragonfly .thorax { fill: var(--dragonfly-color); }
+#dragonfly .eye { fill: #7a2e1f; }
+#dragonfly .wings { fill: rgba(220, 245, 255, 0.55); stroke: rgba(240, 252, 255, 0.8); stroke-width: 0.8; transform-origin: 10px 0; animation: flap 0.07s linear infinite alternate; }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
+
+/* Tarot cards */
+#tarot-cards { top: 0; left: 0; visibility: hidden; }
+.lit #tarot-cards { visibility: visible; }
+#tarot-cards button { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+#tarot-cards button:focus-visible { outline: 2px solid #fff; }
+#reading {
+  --card-height: min(78vh, 62vw);
+  top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; outline: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 1400px;
+}
+#reading[hidden] { display: none; }
+#reading::before {                 /* dims the room */
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: #000; opacity: 0; transition: opacity var(--card-drop-time) ease-in;
+}
+#reading.open::before { opacity: var(--card-room-dim); transition: opacity var(--card-rise-time) ease-out; }
+#card-place { position: relative; flex: none; height: var(--card-height); width: calc(var(--card-height) * 0.583); }
+#card { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
+#stage #card img {
+  top: 0; left: 0; width: 100%; height: 100%; border-radius: 4.5% / 2.6%;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+}
+#card-back { transform: rotateY(180deg); }
+#reading section {
+  position: relative; width: min(46vw, 30em); margin-left: min(5vw, 60px);
+  font: clamp(15px, 0.8vw + 1vh + 4px, 28px)/1.45 var(--card-font);
+  color: var(--card-text-color);
+  opacity: 0; transition: opacity var(--card-drop-time);
+}
+#reading.readable section { opacity: 1; transition-duration: 0.5s; }
+#reading h2 { margin: 0; font-size: 2em; line-height: 1.1; font-weight: 400; color: var(--card-title-color); }
+#reading p { margin: 0.6em 0 0; }
+#reading #card-keywords { font-style: italic; color: var(--card-title-color); }
+@media (max-aspect-ratio: 1/1) {
+  #reading { --card-height: min(56vh, 118vw); flex-direction: column; }
+  #reading section { width: min(86vw, 30em); margin: 2.5vh 0 0; text-align: center; }
+}
+
+/* Background candles */
+#background-candles { top: 0; left: 0; opacity: var(--background-candle-brightness); pointer-events: none; }
+#background-candles i { position: absolute; background-size: 100% 100%; transform-origin: 50% 62.5%; animation: flicker 2s ease-in-out infinite paused; }
+.lit #background-candles i { animation-play-state: running; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1); opacity: 1; }
+  18% { transform: scale(0.97, 1.07) skewX(-2deg); opacity: 0.93; }
+  35% { transform: scale(1.03, 0.94) skewX(1deg); opacity: 0.86; }
+  55% { transform: scale(0.98, 1.05) skewX(2.5deg); opacity: 0.97; }
+  78% { transform: scale(1.02, 0.96) skewX(-1deg); opacity: 0.88; }
+}
+
 /* Neon sign */
-#sign {
-  z-index: 0; /* keeps the letters' own layering inside the sign, beneath the darkness */
+#neon {
+  position: absolute; z-index: 0; /* keeps the letters' own layering inside the sign */
   margin: 0; white-space: nowrap; line-height: 1;
   font-family: var(--sign-font); font-weight: 400;
-  color: #fff; transform-origin: 0 0;
+  color: #fff;
 }
-#sign span { position: relative; z-index: 1; display: block; opacity: var(--sign-brightness); text-shadow: 0 0 0.03em var(--sign-color), 0 0 0.09em var(--sign-color); }
-#sign::before {                    /* halo on the wood */
+#neon span { position: relative; z-index: 1; display: block; opacity: var(--sign-brightness); text-shadow: 0 0 0.03em var(--sign-color), 0 0 0.09em var(--sign-color); }
+#neon::before {                    /* halo on the wood */
   content: ""; position: absolute; top: -110%; right: -22%; bottom: -130%; left: -22%;
   color: var(--sign-color); opacity: calc(var(--sign-brightness) * 0.5);
   background: radial-gradient(closest-side, currentColor, transparent);
 }
-#sign::after {                     /* glow around the letters, the part that hums */
+#neon::after {                     /* glow around the letters, the part that hums */
   content: attr(data-text); position: absolute; top: 0; left: 0;
   color: transparent; opacity: var(--sign-brightness);
   text-shadow: 0 0 0.16em var(--sign-color), 0 0 0.4em var(--sign-color), 0 0 0.8em var(--sign-color);
@@ -73,7 +305,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 }
 
 /* No decorative animation runs until the room is lit. */
-.lit .clouds, .lit #sign::after { animation-play-state: running; }
+.lit .clouds, .lit #neon::after { animation-play-state: running; }
 
 /* Candle */
 #candlelight, #flame-glow, #flame { opacity: 0; will-change: opacity; }

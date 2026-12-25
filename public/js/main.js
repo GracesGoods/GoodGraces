@@ -1,10 +1,25 @@
+import { createBackgroundCandles } from './background-candles.js';
+import { createBooking } from './booking.js';
+import { showCloudsAndFog } from './clouds-and-fog.js';
+import { createDog } from './dog.js';
+import { createFire } from './fire.js';
 import { createFlame } from './flame.js';
 import { buildGreeting } from './greeting.js';
+import { createLamps } from './lamps.js';
+import { createMiniLights } from './mini-lights.js';
+import { isDecember } from './salem-time.js';
 import { cssTime, readConfig, wait } from './settings.js';
+import { createShelfChameleon } from './shelf-chameleon.js';
+import { createSigns } from './signs.js';
 import { createSky } from './sky.js';
+import { createSnowAndRain } from './snow-and-rain.js';
 import { createStage } from './stage.js';
 import { createStringLights } from './string-lights.js';
+import { createTableChameleon } from './table-chameleon.js';
+import { createTarot } from './tarot.js';
 import { getVisitor } from './visitor.js';
+import { followWeather } from './weather.js';
+import { createWheel } from './wheel.js';
 import { createSpookyMessages, showGreeting } from './words.js';
 
 const INTRO_COOKIE = 'gg_intro_seen=1';
@@ -17,28 +32,31 @@ const currentTime = () => (Number.isNaN(pretend) ? Date.now() : pretend + Date.n
 
 const flame = createFlame();
 const sky = config.sky ? createSky(currentTime) : null;
+const weather = config.sky ? createSnowAndRain() : null;
+const fire = config.fire ? createFire() : null;
+const miniLights = config.stringLights ? createMiniLights() : null;
 const stringLights = config.stringLights ? createStringLights() : null;
+const signs = createSigns({ showMain: config.sign });
+createBooking(currentTime);
+const wheel = createWheel();
+const lamps = createLamps();
+const animals = [createShelfChameleon(), createTableChameleon(), createDog()];
+const backgroundCandles = config.candle ? createBackgroundCandles() : null;
+let tarot = null;
 let spooky = null;
 let scene = null;
 
-if (!config.sky) $('sky').style.display = 'none';
-if (!config.sign) $('sign').style.display = 'none';
-
-function layoutSign({ positions, onBeam, scale }) {
-  const sign = $('sign');
-  const board = positions.sign_board;
-  sign.style.fontSize = '100px';
-  const fontSize = 100 * Math.min(board.w * 0.86 * scale / sign.offsetWidth, board.h * 0.84 * scale / sign.offsetHeight);
-  sign.style.fontSize = `${fontSize}px`;
-  const [x, y] = onBeam(board.x + board.w / 2, board.y + board.h * 0.47);
-  sign.style.left = `${x - sign.offsetWidth / 2}px`;
-  sign.style.top = `${y - sign.offsetHeight / 2}px`;
-}
+if (weather) {
+  followWeather(config.weather, (now) => {
+    weather.show(now);
+    showCloudsAndFog(now);
+  });
+} else $('sky').style.display = 'none';
+if (!config.fire) $('fire-glow').style.display = 'none';
 
 function onLayout(next) {
   scene = next;
-  for (const layer of [flame, sky, stringLights, spooky]) if (layer) layer.layout(scene);
-  layoutSign(scene);
+  for (const layer of [flame, sky, weather, fire, lamps, miniLights, stringLights, signs, wheel, tarot, ...animals, backgroundCandles, spooky]) if (layer) layer.layout(scene);
 }
 
 // A session cookie covers every tab and is forgotten when the browser closes.
@@ -55,6 +73,8 @@ function lightTheRoom() {
   if (config.candle) flame.light();
   if (stringLights) stringLights.start();
   if (sky) sky.start();
+  if (fire) fire.start();
+  tarot.start();
   rememberIntro();
 }
 
@@ -97,14 +117,16 @@ async function open() {
   const playing = config.alwaysPlayIntro || !introSeen();
   const visitor = getVisitor(config, currentTime());
   const messages = fetch('data/spooky-messages.json').then((response) => response.json());
-  const fonts = Promise.all(['--sign-font', '--greeting-font', '--spooky-font'].map((name, i) => {
+  const fonts = Promise.all(['--sign-font', '--greeting-font', '--spooky-font', '--board-font'].map((name, i) => {
     const family = getComputedStyle(document.documentElement).getPropertyValue(name);
     return document.fonts.load(`${i === 2 ? 'italic ' : ''}20px ${family}`);
   })).catch(() => {});
   const darkness = wait(cssTime('--opening-darkness'));
 
+  tarot = await createTarot();
   await fonts; // the sign is measured during layout
-  await createStage(onLayout);
+  const isOut = (when) => (when === 'december' ? isDecember(currentTime()) : when === 'on');
+  await createStage(onLayout, { hats: isOut(config.santaHats), elf: isOut(config.elf) });
   if (playing) {
     const list = await messages;
     await darkness;

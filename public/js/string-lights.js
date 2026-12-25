@@ -35,14 +35,18 @@ export function createStringLights() {
 
   function draw() {
     ink.clearRect(0, 0, canvas.width, canvas.height);
-    for (const { x, y, half, order } of bulbs) {
+    for (const { x, y, half, lean, order } of bulbs) {
       const sprite = sprites[(order + step) % sprites.length];
       const reach = half * GLOW_REACH;
-      ink.drawImage(sprite, x - reach, y - reach, reach * 2, reach * 2);
+      // Canvas turns clockwise, which swings a hanging tip left, so the lean is reversed.
+      ink.setTransform(1, 0, 0, 1, x, y);
+      ink.rotate(-lean * Math.PI / 180);
+      ink.drawImage(sprite, -reach, -reach, reach * 2, reach * 2);
     }
+    ink.setTransform(1, 0, 0, 1, 0, 0);
   }
 
-  function layout({ positions, width, height, density, scale, inRoom, onBeam }) {
+  function layout({ positions, width, height, density, scale, inRoom }) {
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
     canvas.style.width = `${width}px`;
@@ -51,15 +55,15 @@ export function createStringLights() {
 
     bulbs = [];
     let largest = 1;
-    for (const [group, list] of Object.entries(positions.bulbs)) {
-      const toWindow = group === 'beam' ? onBeam : inRoom;
-      list.forEach(([bx, by, bh], order) => {
-        const [x, y] = toWindow(bx, by).map((n) => n * density);
+    for (const { bulbs: list } of positions.strands) {
+      // Along every string the colors take turns in the order the settings list them.
+      list.forEach(([bx, by, bh, lean], order) => {
+        const [x, y] = inRoom(bx, by).map((n) => n * density);
         const half = bh * scale * density;
         const reach = half * GLOW_REACH;
         if (x < -reach || x > canvas.width + reach) return;
         largest = Math.max(largest, half);
-        bulbs.push({ x, y, half, order });
+        bulbs.push({ x, y, half, lean, order });
       });
     }
     // Split on commas that are not inside rgb(...) or hsl(...).

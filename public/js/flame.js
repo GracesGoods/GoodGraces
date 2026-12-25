@@ -1,4 +1,4 @@
-import { paintGlow } from './glow.js';
+import { paintFlame, paintGlow } from './glow.js';
 import { cssNumber, cssText } from './settings.js';
 
 const IGNITE_TIME = 450;
@@ -41,15 +41,6 @@ export function createFlame() {
     });
   }
 
-  function teardrop(width, height, sway, lift = 0) {
-    const base = -lift;
-    ink.beginPath();
-    ink.moveTo(0, base);
-    ink.bezierCurveTo(-width * 1.25, base - height * 0.08, -width * 0.95 + sway * 0.3, base - height * 0.5, sway, base - height);
-    ink.bezierCurveTo(width * 0.95 + sway * 0.3, base - height * 0.5, width * 1.25, base - height * 0.08, 0, base);
-    ink.closePath();
-  }
-
   function draw(t, blown) {
     const height = size * (1 + waver(t * 1.3, 1) * 0.11) * life;
     const width = size * 0.215 * (1 + waver(t * 1.7, 5) * 0.07) * Math.min(1, life * 1.4);
@@ -58,28 +49,7 @@ export function createFlame() {
     ink.clearRect(0, 0, canvas.width, canvas.height);
     if (life <= 0) return;
     ink.setTransform(1, 0, 0, 1, size, size * 1.5);
-
-    const outer = ink.createLinearGradient(0, 0, 0, -height);
-    outer.addColorStop(0, 'rgba(70,110,255,.55)');
-    outer.addColorStop(0.16, 'rgba(255,120,30,.75)');
-    outer.addColorStop(0.55, 'rgba(255,170,50,.95)');
-    outer.addColorStop(1, 'rgba(255,110,20,.35)');
-    ink.shadowColor = 'rgba(255,130,30,.9)';
-    ink.shadowBlur = size * 0.16;
-    ink.fillStyle = outer;
-    teardrop(width, height, sway);
-    ink.fill();
-
-    const inner = ink.createLinearGradient(0, -height * 0.08, 0, -height * 0.85);
-    inner.addColorStop(0, 'rgba(255,190,90,0)');
-    inner.addColorStop(0.25, 'rgba(255,232,150,.95)');
-    inner.addColorStop(0.65, 'rgba(255,250,225,1)');
-    inner.addColorStop(1, 'rgba(255,225,130,.5)');
-    ink.shadowColor = 'rgba(255,220,130,.8)';
-    ink.shadowBlur = size * 0.08;
-    ink.fillStyle = inner;
-    teardrop(width * 0.62, height * 0.76, sway * 0.7, height * 0.07);
-    ink.fill();
+    paintFlame(ink, size, { width, height, sway });
   }
 
   function tick(now) {
