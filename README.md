@@ -31,14 +31,14 @@ The test switches also work in the address bar, for one visit at a time:
 
 | Address | What it does |
 |---|---|
-| `/?alwaysPlayIntro=1` | Plays the dark opening again. It normally plays once per browser session. |
-| `/?skipGreeting=1&alwaysPlayIntro=1` | Goes straight to the spooky messages |
+| `/?alwaysPlayIntro=0` | Skips the dark opening if it has already played in this browser session. Normally it plays every time the page loads. |
+| `/?skipGreeting=1` | Goes straight to the spooky messages |
 | `/?stringLights=0&sign=0&candle=0` | Turns those features off |
 | `/?weather=light snow and fog` | Shows the weather you describe. Try `clear`, `partly cloudy`, `cloudy`, `fog` or `heavy rain`. Normally it follows the live weather in Salem. |
 | `/?santaHats=on` | Puts the Santa hats on, or `off`. Normally they appear in December. |
 | `/?elf=on` | Shows the elf on the shelf, or `off`. Normally he appears in December. |
 | `/?fire=0` | Puts out the fireplace |
-| `/?visitor=tomorrow&alwaysPlayIntro=1` | Greets a made-up visitor with a reading tomorrow |
+| `/?visitor=tomorrow` | Greets a made-up visitor with a reading tomorrow |
 | `/?pretendNow=2026-10-31T20:00:00-04:00` | Shows the moon and greeting for that moment |
 
 Made-up visitors: `none`, `new`, `newInSalem`, `returning`, `returningInSalem`, `nickname`, `recent`,

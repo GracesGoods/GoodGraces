@@ -25,9 +25,9 @@ export default {
   // Go straight from the candle lighting to the spooky messages.
   skipGreeting: false,
 
-  // The dark opening normally plays once per browser session.
-  // Turn this on to see it on every page load.
-  alwaysPlayIntro: false,
+  // The dark opening and greeting play every time the page loads or is refreshed.
+  // Turn this off to play them only once per browser session.
+  alwaysPlayIntro: true,
 
   // Which made-up visitor to greet. See js/test-visitors.js for the names.
   // "none" is somebody who has not signed in.

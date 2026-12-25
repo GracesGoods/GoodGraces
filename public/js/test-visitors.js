@@ -1,4 +1,4 @@
-// Made-up visitors for trying each greeting: ?visitor=today&alwaysPlayIntro=1
+// Made-up visitors for trying each greeting: ?visitor=today
 import { addSalemMonths } from './salem-time.js';
 
 const MINUTE = 60 * 1000;
