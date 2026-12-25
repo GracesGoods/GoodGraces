@@ -32,6 +32,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 }
 #stage > *, #stage img { position: absolute; }
 #stage img { display: block; max-width: none; }
+#stage img:not([src]) { display: none; } /* not loaded, such as the Santa hats outside December */
 
 /* Only the room itself takes clicks. */
 #stage > canvas, #tree, #fog, #weather, #vines, #fire-front, #lamps, #beam, #candlelight, #flame-glow, #greeting, #spooky, #palm-neon, #tongue, #dragonfly { pointer-events: none; }
