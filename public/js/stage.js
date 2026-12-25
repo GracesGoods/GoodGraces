@@ -49,12 +49,15 @@ export async function createStage(onLayout) {
     // The old picture stays up until the new one is ready, so nothing blinks.
     const room = load(pick(art.room, w * density));
     const beam = load(pick(art.beam, w * density));
+    const wheel = load(art.wheel);
+    const symbols = load(art.symbols);
     const candle = await load(art.candle);
     const showRoom = async () => {
-      const [roomSrc, beamSrc] = await Promise.all([room, beam]);
+      const pictures = Object.entries({
+        room: await room, beam: await beam, 'wheel-face': await wheel, 'wheel-glow': await symbols,
+      });
       if (mine !== request) return;
-      if ($('room').getAttribute('src') !== roomSrc) $('room').src = roomSrc;
-      if ($('beam').getAttribute('src') !== beamSrc) $('beam').src = beamSrc;
+      for (const [id, src] of pictures) if ($(id).getAttribute('src') !== src) $(id).src = src;
       place($('room'), left, roomTop, w, h);
       place($('beam'), left, beamTop, w, h);
     };
@@ -68,10 +71,10 @@ export async function createStage(onLayout) {
     place($('candlelight'), left + crop.x * scale, roomTop + crop.y * scale, crop.w * scale, crop.h * scale);
 
     onLayout({
-      width, height, density, scale, positions, roomReady,
-      // Turn a position in the picture into a position in the window.
+      view, width, height, density, scale, positions, roomReady,
+      beamHeight: (positions.beam_y[1] - positions.beam_y[0]) * scale,
+      // Turns a position in the room picture into a position in the window.
       inRoom: (x, y) => [left + x * scale, roomTop + y * scale],
-      onBeam: (x, y) => [left + x * scale, beamTop + y * scale],
     });
   }
 

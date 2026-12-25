@@ -1,4 +1,5 @@
 import { moonAngle } from './moon-phase.js';
+import { noise, seeded } from './noise.js';
 import { wait } from './settings.js';
 
 const MARGIN = 12;             // sky beyond the glass, in picture pixels
@@ -7,29 +8,6 @@ const WITCH_WIDTH = 46;        // picture pixels
 const WITCH_SPEED = 85;        // picture pixels a second
 
 const $ = (id) => document.getElementById(id);
-
-/** Repeatable random numbers, so the stars stay put when the window changes. */
-function seeded(seed) {
-  let n = seed;
-  return () => {
-    n = (n * 16807) % 2147483647;
-    return n / 2147483647;
-  };
-}
-
-/** Soft noise from 0 to 1 that repeats every `period` steps sideways. */
-function noise(seed, period, rows) {
-  const random = seeded(seed);
-  const grid = Array.from({ length: (rows + 2) * period }, random);
-  const ease = (t) => t * t * (3 - 2 * t);
-  return (x, y) => {
-    const x0 = Math.floor(x), y0 = Math.floor(y);
-    const fx = ease(x - x0), fy = ease(y - y0);
-    const at = (i, j) => grid[j * period + (i % period)];
-    return (at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx) * (1 - fy)
-      + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy;
-  };
-}
 
 /** A small seamless strip of cloud. It is scaled up, which suits something blurry. */
 function cloudTile(seed, cover) {
@@ -134,21 +112,15 @@ export function createSky(currentTime) {
       ink.fill();
     }
 
-    // The moon hangs in the first window to the right of the center.
-    const pane = glass.filter(({ x }) => x > artWidth / 2).sort((a, b) => a.x - b.x)[0];
-    if (pane) {
-      const seen = Math.min(pane.w, artWidth - pane.x); // part of the glass inside the picture
-      const size = 50 * scale;
-      const pad = drawMoon($('moon'), size * density, moonAngle(currentTime()));
-      // Drop to a lower pane when the climbing chameleon would hang in front of it.
-      const lizard = positions.chameleon_on_lights;
-      const hidden = lizard.y + lizard.h > pane.y && lizard.x < pane.x + pane.w && lizard.x + lizard.w > pane.x;
-      const [x, y] = inRoom(pane.x + seen * (seen < pane.w ? 0.5 : 0.26), pane.y + pane.h * (hidden ? 0.5 : 0.19));
-      Object.assign($('moon').style, {
-        width: `${size * pad}px`, height: `${size * pad}px`,
-        left: `${x - size * pad / 2}px`, top: `${y - skyTop - size * pad / 2}px`,
-      });
-    }
+    // The moon hangs in the first window to the left of the center.
+    const pane = glass.filter(({ x, w }) => x + w / 2 < artWidth / 2).sort((a, b) => b.x - a.x)[0];
+    const size = 50 * scale;
+    const pad = drawMoon($('moon'), size * density, moonAngle(currentTime()));
+    const [x, y] = inRoom(pane.x + pane.w * 0.74, pane.y + pane.h * 0.19);
+    Object.assign($('moon').style, {
+      width: `${size * pad}px`, height: `${size * pad}px`,
+      left: `${x - size * pad / 2}px`, top: `${y - skyTop - size * pad / 2}px`,
+    });
 
     [['clouds-far', 4, 150], ['clouds-near', 5.5, 95]].forEach(([id, wide, seconds]) => {
       $(id).style.setProperty('--tile', `${Math.round(height * wide)}px`);

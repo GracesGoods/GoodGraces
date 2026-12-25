@@ -36,6 +36,21 @@
   --string-light-interval: 0.5s;
   --string-light-brightness: 1;    /* 0 to 1 */
 
+  --background-candle-brightness: 1; /* 0 to 1, the candles around the room */
+
+  /* Horoscope wheel */
+  --wheel-push: 1;                 /* 2 spins twice as hard with each tap */
+  --wheel-glow-color: #ffb52e;
+  --wheel-glow-time: 2.4s;
+
+  /* Hanging signs */
+  --board-font: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --board-color: #4a2d1a;
+  --board-text-color: #f1ddb0;
+  --board-trim-color: #c79a4b;
+  --chain-color: #8d8478;
+  --sign-fall-speed: 1;            /* 2 is twice as fast */
+
   /* Neon sign */
   --sign-font: "Yellowtail", cursive;
   --sign-color: #ff2d8a;

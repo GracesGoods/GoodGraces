@@ -17,7 +17,7 @@ Then open http://localhost:3000. There is nothing to install first. Press Ctrl+C
 - **Colors, fonts, brightness, speeds and pauses:** `public/css/settings.css`
 - **Spooky messages:** `public/data/spooky-messages.json`
 - **Turning features on or off for testing:** `public/config.js`
-- **The page each hanging sign opens:** `public/js/links.js`. A sign without a page is not clickable yet.
+- **The words on the hanging signs, and the page each one opens:** `public/js/sign-list.js`. A sign without a page does nothing yet.
 
 The test switches also work in the address bar, for one visit at a time:
 
@@ -35,10 +35,10 @@ Made-up visitors: `none`, `new`, `newInSalem`, `returning`, `returningInSalem`, 
 ## How the room works
 
 The room is a set of still pictures made in Blender, stacked with live layers. The sky is behind the
-clear window glass. The string lights, neon sign and flame are in front. The beam is fixed to the top of the window
+clear window glass. The string lights, signs, horoscope wheel and flames are in front. The beam is fixed to the top of the window
 and the table to the bottom. Nothing is stretched: a wider window shows more of the room.
 
-`public/art/layout.json` is exported from Blender and says where the candle, sign, windows and bulbs are.
+`public/art/layout.json` is exported from Blender and says where the candles, wheel, windows and bulbs are.
 `public/js/art.js` lists the picture files. **The current pictures are stand-ins** made from the gray room layout.
 
 ## Not connected yet
@@ -48,6 +48,7 @@ where they go. The greeting rules in `public/js/greeting.js` are ready for the s
 
 ## Tests
 
-`npm test` checks every greeting, the Salem date rules, the moon phases and that the room covers every window size.
+`npm test` checks every greeting, the Salem date rules, the moon phases, the falling signs, the wheel,
+and that the room and signs fit every window size.
 
 Fonts: IM Fell English (SIL Open Font License) and Yellowtail (Apache License 2.0). Licenses are in `public/fonts/`.

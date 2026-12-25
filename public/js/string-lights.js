@@ -29,7 +29,6 @@ export function createStringLights() {
   const canvas = document.getElementById('string-lights');
   const ink = canvas.getContext('2d');
   let bulbs = [];
-  let boards = [];
   let sprites = [];
   let step = 0;
   let timer = 0;
@@ -45,25 +44,20 @@ export function createStringLights() {
       ink.drawImage(sprite, -reach, -reach, reach * 2, reach * 2);
     }
     ink.setTransform(1, 0, 0, 1, 0, 0);
-    // The signs hang in front of the string, so they hide any light behind them.
-    for (const [x, y, w, h] of boards) ink.clearRect(x, y, w, h);
   }
 
-  function layout({ positions, width, height, density, scale, inRoom, onBeam }) {
+  function layout({ positions, width, height, density, scale, inRoom }) {
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     canvas.style.opacity = cssNumber('--string-light-brightness');
 
-    boards = positions.links.map(({ x, y, w, h }) => (
-      [...onBeam(x, y).map((n) => n * density), w * scale * density, h * scale * density]));
     bulbs = [];
     let largest = 1;
-    for (const [group, list] of Object.entries(positions.bulbs)) {
-      const toWindow = group === 'beam' ? onBeam : inRoom;
+    for (const list of Object.values(positions.bulbs)) {
       list.forEach(([bx, by, bh, lean], order) => {
-        const [x, y] = toWindow(bx, by).map((n) => n * density);
+        const [x, y] = inRoom(bx, by).map((n) => n * density);
         const half = bh * scale * density;
         const reach = half * GLOW_REACH;
         if (x < -reach || x > canvas.width + reach) return;

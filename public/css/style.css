@@ -10,6 +10,11 @@
   font-display: block;
 }
 @font-face {
+  font-family: "IM Fell English SC";
+  src: url("../fonts/im-fell-english-sc.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
   font-family: "Yellowtail";
   src: url("../fonts/yellowtail.woff2") format("woff2");
   font-display: block;
@@ -18,7 +23,7 @@
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 
 /* The stage always fills the window. Its layers, back to front:
-   sky, room, beam, sign, string lights, darkness, candlelit table, flame, words. */
+   sky, room, beam, string lights, signs, darkness, candlelit table, flame, words. */
 #stage {
   position: fixed; top: 0; right: 0; bottom: 0; left: 0;
   overflow: hidden;
@@ -27,6 +32,9 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 }
 #stage > *, #stage img { position: absolute; }
 #stage img { display: block; max-width: none; }
+
+/* Only the room itself takes clicks. */
+#stage > canvas, #beam, #candlelight, #flame-glow, #greeting, #spooky { pointer-events: none; }
 
 /* Everything is painted beneath this from the start, so removing it lights the
    whole room within a single frame. */
@@ -47,20 +55,83 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 #witch { top: 0; left: 0; display: none; }
 #witch svg { display: block; width: 100%; height: 100%; }
 
+/* Hanging signs. --k grows and shrinks the details along with the boards. */
+#signs { top: 0; left: 0; visibility: hidden; }
+.lit #signs { visibility: visible; }
+.board, .drop, .chain, .wood { position: absolute; }
+.board { display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; text-decoration: none; -webkit-appearance: none; appearance: none; }
+.board[hidden], .chain[hidden] { display: none; }
+button.board, a.board { cursor: pointer; }
+.board:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.drop { transform-style: preserve-3d; }
+.drop .board { transform-origin: 50% 0; will-change: transform; -webkit-backface-visibility: visible; backface-visibility: visible; }
+.chain { background-repeat: repeat-y; }
+.wood {
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: calc(4px * var(--k));
+  background: var(--grain) var(--board-color);
+  box-shadow:
+    inset 0 calc(1.5px * var(--k)) 0 rgba(255, 215, 165, 0.28),
+    inset 0 calc(-3px * var(--k)) calc(2px * var(--k)) rgba(0, 0, 0, 0.55),
+    inset 0 0 calc(14px * var(--k)) rgba(0, 0, 0, 0.45),
+    0 calc(3px * var(--k)) calc(7px * var(--k)) rgba(0, 0, 0, 0.55);
+}
+.wood::before {                    /* painted line around the edge */
+  content: ""; position: absolute;
+  top: calc(5px * var(--k)); right: calc(5px * var(--k)); bottom: calc(6px * var(--k)); left: calc(5px * var(--k));
+  border: calc(1.2px * var(--k)) solid var(--board-trim-color); border-radius: calc(2px * var(--k)); opacity: 0.75;
+}
+.wood::after {                     /* darkens a board as it tips toward the floor */
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  border-radius: inherit; background: #000; opacity: var(--shade, 0);
+}
+.words {
+  position: absolute; text-align: center; white-space: nowrap;
+  font-family: var(--board-font); font-weight: 400; line-height: 1.02;
+  color: var(--board-text-color); text-shadow: 0 0.05em 0.04em rgba(0, 0, 0, 0.8);
+}
+.words span { display: block; }
+
+/* Horoscope wheel */
+#wheel { padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; visibility: hidden; -webkit-appearance: none; appearance: none; }
+.lit #wheel { visibility: visible; }
+#wheel:focus-visible { outline: 3px solid #fff; }
+#wheel-disc, #wheel-disc img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#wheel-disc { will-change: transform; }
+#wheel-glow {
+  opacity: 0;
+  filter: drop-shadow(0 0 2px var(--wheel-glow-color)) drop-shadow(0 0 5px var(--wheel-glow-color)) drop-shadow(0 0 14px var(--wheel-glow-color));
+}
+#wheel-glow.glowing { animation: symbol-glow var(--wheel-glow-time) ease-in-out; }
+@keyframes symbol-glow { 0%, 100% { opacity: 0; } 15%, 65% { opacity: 1; } }
+
+/* Background candles */
+#background-candles { top: 0; left: 0; opacity: var(--background-candle-brightness); pointer-events: none; }
+#background-candles i { position: absolute; background-size: 100% 100%; transform-origin: 50% 62.5%; animation: flicker 2s ease-in-out infinite paused; }
+.lit #background-candles i { animation-play-state: running; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1); opacity: 1; }
+  18% { transform: scale(0.97, 1.07) skewX(-2deg); opacity: 0.93; }
+  35% { transform: scale(1.03, 0.94) skewX(1deg); opacity: 0.86; }
+  55% { transform: scale(0.98, 1.05) skewX(2.5deg); opacity: 0.97; }
+  78% { transform: scale(1.02, 0.96) skewX(-1deg); opacity: 0.88; }
+}
+
 /* Neon sign */
-#sign {
-  z-index: 0; /* keeps the letters' own layering inside the sign, beneath the darkness */
+#neon {
+  position: absolute; z-index: 0; /* keeps the letters' own layering inside the sign */
   margin: 0; white-space: nowrap; line-height: 1;
   font-family: var(--sign-font); font-weight: 400;
-  color: #fff; transform-origin: 0 0;
+  color: #fff;
 }
-#sign span { position: relative; z-index: 1; display: block; opacity: var(--sign-brightness); text-shadow: 0 0 0.03em var(--sign-color), 0 0 0.09em var(--sign-color); }
-#sign::before {                    /* halo on the wood */
+#neon span { position: relative; z-index: 1; display: block; opacity: var(--sign-brightness); text-shadow: 0 0 0.03em var(--sign-color), 0 0 0.09em var(--sign-color); }
+#neon::before {                    /* halo on the wood */
   content: ""; position: absolute; top: -110%; right: -22%; bottom: -130%; left: -22%;
   color: var(--sign-color); opacity: calc(var(--sign-brightness) * 0.5);
   background: radial-gradient(closest-side, currentColor, transparent);
 }
-#sign::after {                     /* glow around the letters, the part that hums */
+#neon::after {                     /* glow around the letters, the part that hums */
   content: attr(data-text); position: absolute; top: 0; left: 0;
   color: transparent; opacity: var(--sign-brightness);
   text-shadow: 0 0 0.16em var(--sign-color), 0 0 0.4em var(--sign-color), 0 0 0.8em var(--sign-color);
@@ -73,13 +144,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 }
 
 /* No decorative animation runs until the room is lit. */
-.lit .clouds, .lit #sign::after { animation-play-state: running; }
-
-/* Clickable areas over the hanging signs, only once the room is lit */
-#links { top: 0; left: 0; visibility: hidden; }
-.lit #links { visibility: visible; }
-#links a { position: absolute; }
-#links a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lit .clouds, .lit #neon::after { animation-play-state: running; }
 
 /* Candle */
 #candlelight, #flame-glow, #flame { opacity: 0; will-change: opacity; }
