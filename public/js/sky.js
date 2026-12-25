@@ -116,7 +116,7 @@ export function createSky(currentTime) {
     const pane = glass.filter(({ x, w }) => x + w / 2 < artWidth / 2).sort((a, b) => b.x - a.x)[0];
     const size = 50 * scale;
     const pad = drawMoon($('moon'), size * density, moonAngle(currentTime()));
-    const [x, y] = inRoom(pane.x + pane.w * 0.74, pane.y + pane.h * 0.19);
+    const [x, y] = inRoom(pane.x + pane.w * 0.27, pane.y + pane.h * 0.19);
     Object.assign($('moon').style, {
       width: `${size * pad}px`, height: `${size * pad}px`,
       left: `${x - size * pad / 2}px`, top: `${y - skyTop - size * pad / 2}px`,

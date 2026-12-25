@@ -2,10 +2,13 @@ import { createBackgroundCandles } from './background-candles.js';
 import { createFlame } from './flame.js';
 import { buildGreeting } from './greeting.js';
 import { cssTime, readConfig, wait } from './settings.js';
+import { createShelfChameleon } from './shelf-chameleon.js';
 import { createSigns } from './signs.js';
 import { createSky } from './sky.js';
 import { createStage } from './stage.js';
 import { createStringLights } from './string-lights.js';
+import { createTableChameleon } from './table-chameleon.js';
+import { createTarot } from './tarot.js';
 import { getVisitor } from './visitor.js';
 import { createWheel } from './wheel.js';
 import { createSpookyMessages, showGreeting } from './words.js';
@@ -23,7 +26,9 @@ const sky = config.sky ? createSky(currentTime) : null;
 const stringLights = config.stringLights ? createStringLights() : null;
 const signs = createSigns({ showMain: config.sign });
 const wheel = createWheel();
+const chameleons = [createShelfChameleon(), createTableChameleon()];
 const backgroundCandles = config.candle ? createBackgroundCandles() : null;
+let tarot = null;
 let spooky = null;
 let scene = null;
 
@@ -31,7 +36,7 @@ if (!config.sky) $('sky').style.display = 'none';
 
 function onLayout(next) {
   scene = next;
-  for (const layer of [flame, sky, stringLights, signs, wheel, backgroundCandles, spooky]) if (layer) layer.layout(scene);
+  for (const layer of [flame, sky, stringLights, signs, wheel, tarot, ...chameleons, backgroundCandles, spooky]) if (layer) layer.layout(scene);
 }
 
 // A session cookie covers every tab and is forgotten when the browser closes.
@@ -48,6 +53,7 @@ function lightTheRoom() {
   if (config.candle) flame.light();
   if (stringLights) stringLights.start();
   if (sky) sky.start();
+  tarot.start();
   rememberIntro();
 }
 
@@ -96,6 +102,7 @@ async function open() {
   })).catch(() => {});
   const darkness = wait(cssTime('--opening-darkness'));
 
+  tarot = await createTarot();
   await fonts; // the sign is measured during layout
   await createStage(onLayout);
   if (playing) {

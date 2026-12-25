@@ -17,6 +17,7 @@ Then open http://localhost:3000. There is nothing to install first. Press Ctrl+C
 - **Colors, fonts, brightness, speeds and pauses:** `public/css/settings.css`
 - **Spooky messages:** `public/data/spooky-messages.json`
 - **Turning features on or off for testing:** `public/config.js`
+- **Tarot cards:** the names and meanings are in `public/data/tarot-cards.json` and the pictures are in `public/art/tarot/`. `SOURCE.md` there says where the pictures came from and how to swap the deck.
 - **The words on the hanging signs, and the page each one opens:** `public/js/sign-list.js`. A sign without a page does nothing yet.
 
 The test switches also work in the address bar, for one visit at a time:
@@ -38,8 +39,8 @@ The room is a set of still pictures made in Blender, stacked with live layers. T
 clear window glass. The string lights, signs, horoscope wheel and flames are in front. The beam is fixed to the top of the window
 and the table to the bottom. Nothing is stretched: a wider window shows more of the room.
 
-`public/art/layout.json` is exported from Blender and says where the candles, wheel, windows and bulbs are.
-`public/js/art.js` lists the picture files. **The current pictures are stand-ins** made from the gray room layout.
+`public/art/layout.json` is exported from Blender and says where the candles, wheel, windows, bulbs, chameleons and tarot cards are.
+`public/js/art.js` lists the picture files. **The current pictures are stand-ins** from room version 4, which is not final yet.
 
 ## Not connected yet
 

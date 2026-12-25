@@ -55,7 +55,8 @@ export function createStringLights() {
 
     bulbs = [];
     let largest = 1;
-    for (const list of Object.values(positions.bulbs)) {
+    for (const { bulbs: list } of positions.strands) {
+      // Along every string the colors take turns in the order the settings list them.
       list.forEach(([bx, by, bh, lean], order) => {
         const [x, y] = inRoom(bx, by).map((n) => n * density);
         const half = bh * scale * density;

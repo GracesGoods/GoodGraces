@@ -6,6 +6,9 @@
 // candle a crop of the table lit only by the candle, on black
 // wheel  the turning part of the horoscope wheel, square and centered on its hub
 // symbols the same square with only the symbols, white, for the glow
+// palm   only the lit tubes of the palm reader's neon sign
+// shelfChameleon  8 walking frames side by side
+// tableChameleon  10 frames side by side, from asleep to head up
 //
 // frame.bottom is the line, in full-size picture pixels, that meets the bottom of a
 // typical window. frame.minWidth always stays in view.
@@ -17,6 +20,9 @@ export const ART = {
     candle: 'art/candle-wide.webp',
     wheel: 'art/wheel-wide.webp',
     symbols: 'art/wheel-symbols-wide.webp',
+    palm: 'art/palm-neon-wide.webp',
+    shelfChameleon: 'art/shelf-chameleon-wide.webp',
+    tableChameleon: 'art/table-chameleon-wide.webp',
   },
   phone: {
     frame: { bottom: 1849, minWidth: 780 },
@@ -25,6 +31,9 @@ export const ART = {
     candle: 'art/candle-phone.webp',
     wheel: 'art/wheel-phone.webp',
     symbols: 'art/wheel-symbols-phone.webp',
+    palm: 'art/palm-neon-phone.webp',
+    shelfChameleon: 'art/shelf-chameleon-phone.webp',
+    tableChameleon: 'art/table-chameleon-phone.webp',
   },
 };
 

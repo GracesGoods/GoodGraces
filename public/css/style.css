@@ -23,7 +23,7 @@
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 
 /* The stage always fills the window. Its layers, back to front:
-   sky, room, beam, string lights, signs, darkness, candlelit table, flame, words. */
+   sky, room, beam, string lights, signs, darkness, candlelit table, flame, words, tarot card. */
 #stage {
   position: fixed; top: 0; right: 0; bottom: 0; left: 0;
   overflow: hidden;
@@ -34,7 +34,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 #stage img { display: block; max-width: none; }
 
 /* Only the room itself takes clicks. */
-#stage > canvas, #beam, #candlelight, #flame-glow, #greeting, #spooky { pointer-events: none; }
+#stage > canvas, #beam, #candlelight, #flame-glow, #greeting, #spooky, #palm-neon, #tongue, #dragonfly { pointer-events: none; }
 
 /* Everything is painted beneath this from the start, so removing it lights the
    whole room within a single frame. */
@@ -105,6 +105,67 @@ button.board, a.board { cursor: pointer; }
 }
 #wheel-glow.glowing { animation: symbol-glow var(--wheel-glow-time) ease-in-out; }
 @keyframes symbol-glow { 0%, 100% { opacity: 0; } 15%, 65% { opacity: 1; } }
+
+/* Palm reader's neon sign */
+#palm-neon {
+  opacity: var(--palm-brightness);
+  filter: drop-shadow(0 0 3px var(--palm-color)) drop-shadow(0 0 12px var(--palm-color));
+}
+
+/* Chameleons, and the dragonfly */
+.critter { overflow: hidden; padding: 0; border: 0; background: none; cursor: pointer; visibility: hidden; -webkit-appearance: none; appearance: none; }
+.lit .critter { visibility: visible; }
+.critter:focus-visible { outline: 2px solid #fff; }
+.critter img { top: 0; left: 0; height: 100%; }
+#shelf-chameleon { top: 0; left: 0; }
+#tongue { top: 0; left: 0; width: 100%; height: 100%; display: none; }
+#tongue line { stroke: var(--tongue-color); stroke-linecap: round; }
+#tongue circle { fill: var(--tongue-color); }
+#dragonfly { top: 0; left: 0; display: none; overflow: visible; }
+#dragonfly .tail, #dragonfly .thorax { fill: var(--dragonfly-color); }
+#dragonfly .eye { fill: #7a2e1f; }
+#dragonfly .wings { fill: rgba(220, 245, 255, 0.55); stroke: rgba(240, 252, 255, 0.8); stroke-width: 0.8; transform-origin: 10px 0; animation: flap 0.07s linear infinite alternate; }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
+
+/* Tarot cards */
+#tarot-cards { top: 0; left: 0; visibility: hidden; }
+.lit #tarot-cards { visibility: visible; }
+#tarot-cards button { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+#tarot-cards button:focus-visible { outline: 2px solid #fff; }
+#reading {
+  --card-height: min(78vh, 62vw);
+  top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; outline: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 1400px;
+}
+#reading[hidden] { display: none; }
+#reading::before {                 /* dims the room */
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: #000; opacity: 0; transition: opacity var(--card-drop-time) ease-in;
+}
+#reading.open::before { opacity: var(--card-room-dim); transition: opacity var(--card-rise-time) ease-out; }
+#card-place { position: relative; flex: none; height: var(--card-height); width: calc(var(--card-height) * 0.583); }
+#card { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
+#stage #card img {
+  top: 0; left: 0; width: 100%; height: 100%; border-radius: 4.5% / 2.6%;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+}
+#card-back { transform: rotateY(180deg); }
+#reading section {
+  position: relative; width: min(46vw, 30em); margin-left: min(5vw, 60px);
+  font: clamp(15px, 0.8vw + 1vh + 4px, 28px)/1.45 var(--card-font);
+  color: var(--card-text-color);
+  opacity: 0; transition: opacity var(--card-drop-time);
+}
+#reading.readable section { opacity: 1; transition-duration: 0.5s; }
+#reading h2 { margin: 0; font-size: 2em; line-height: 1.1; font-weight: 400; color: var(--card-title-color); }
+#reading p { margin: 0.6em 0 0; }
+#reading #card-keywords { font-style: italic; color: var(--card-title-color); }
+@media (max-aspect-ratio: 1/1) {
+  #reading { --card-height: min(56vh, 118vw); flex-direction: column; }
+  #reading section { width: min(86vw, 30em); margin: 2.5vh 0 0; text-align: center; }
+}
 
 /* Background candles */
 #background-candles { top: 0; left: 0; opacity: var(--background-candle-brightness); pointer-events: none; }

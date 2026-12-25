@@ -35,3 +35,28 @@ test('the room covers every window shape, with signs, flame and table in place',
     }
   }
 });
+
+test('the signs are evenly spread and change size smoothly as the window is dragged', () => {
+  const plan = (width, height) => {
+    const view = chooseView(width, height);
+    const { beam_y: beam } = views[view];
+    const { scale } = fit(view, views[view], width, height);
+    return layoutSigns({ view, width, height, scale, beamHeight: (beam[1] - beam[0]) * scale });
+  };
+  for (const height of [360, 500, 700, 900, 1200, 1440]) {
+    let before = null;
+    for (let width = 320; width <= 3840; width += 1) {
+      const signs = plan(width, height);
+      const across = signs.twoLines ? [signs.left[0], signs.main, signs.right[0]] : [...signs.left, signs.main, ...signs.right];
+      const edges = [0, ...across.flatMap((b) => [b.x, b.x + b.w]), width];
+      const gaps = edges.filter((_, i) => i % 2).map((x, i) => x - edges[i * 2]);
+      const where = `${width}x${height}`;
+      gaps.forEach((gap) => assert.ok(gap > 1 && Math.abs(gap - gaps[0]) < 0.01, `${where} gaps ${gaps}`));
+      assert.ok(width < 600 || !signs.twoLines, `${where} chains the signs with room to spare`);
+      if (before && before.twoLines === signs.twoLines) {
+        assert.ok(Math.abs(signs.main.w - before.main.w) < 1 && signs.main.w >= before.main.w, `${where} jumps`);
+      }
+      before = signs;
+    }
+  }
+});
