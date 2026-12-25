@@ -1,5 +1,5 @@
 {
- "status": "provisional: room version 5, not yet approved",
+ "status": "provisional: room version 6, not yet approved",
  "units": "pixels from the top left of each image; divide by size to get fractions",
  "strands_format": "in wire order: up the left side, across the top, down the right. Each bulb: [centre x, centre y, half height, lean in degrees: 0 straight down, positive swings the tip to the right]",
  "background_candles_format": "[wick tip x, wick tip y, flame height]",
@@ -137,6 +137,11 @@
    ],
    "background_candles": [
     [
+     1256.1,
+     723.1,
+     16.6
+    ],
+    [
      1056.3,
      427.2,
      15.9
@@ -197,27 +202,27 @@
      15.9
     ],
     [
-     1707.5,
+     1093.8,
      587.4,
      16.7
     ],
     [
-     1674.1,
+     1060.3,
      603.2,
      16.7
     ],
     [
-     1648.5,
+     1034.8,
      626.8,
      16.7
     ],
     [
-     1741.0,
+     1127.2,
      597.3,
      16.7
     ],
     [
-     1766.6,
+     1152.8,
      620.9,
      16.7
     ],
@@ -1028,10 +1033,10 @@
     }
    ],
    "palm_neon": {
-    "x": 2928,
-    "y": 314,
-    "w": 105,
-    "h": 177
+    "x": 1256,
+    "y": 313,
+    "w": 100,
+    "h": 170
    },
    "tarot": [
     {
@@ -2567,7 +2572,7 @@
     ]
    ],
    "fire": {
-    "x": 2805.1,
+    "x": 2832.7,
     "y": 852.5,
     "w": 101.3,
     "h": 81.0
@@ -2585,15 +2590,15 @@
     "h": 400
    },
    "fire_front": {
-    "x": 2802,
-    "y": 823,
+    "x": 2830,
+    "y": 824,
     "w": 126,
     "h": 51
    },
    "candlelit_table": {
-    "x": 1859,
+    "x": 1864,
     "y": 842,
-    "w": 603,
+    "w": 595,
     "h": 429
    }
   },
@@ -3295,10 +3300,10 @@
     }
    ],
    "palm_neon": {
-    "x": 1125,
-    "y": 474,
-    "w": 109,
-    "h": 186
+    "x": 1147,
+    "y": 495,
+    "w": 94,
+    "h": 157
    },
    "tarot": [
     {
@@ -3966,10 +3971,10 @@
     "h": 739
    },
    "vines": {
-    "x": 458,
-    "y": 491,
-    "w": 258,
-    "h": 382
+    "x": 466,
+    "y": 489,
+    "w": 237,
+    "h": 386
    },
    "fire_front": {
     "x": 1066,
@@ -3978,9 +3983,9 @@
     "h": 109
    },
    "candlelit_table": {
-    "x": 463,
+    "x": 471,
     "y": 1107,
-    "w": 791,
+    "w": 774,
     "h": 610
    }
   }

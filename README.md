@@ -44,7 +44,7 @@ clear window glass. The string lights, signs, horoscope wheel and flames are in 
 and the table to the bottom. Nothing is stretched: a wider window shows more of the room.
 
 `public/art/layout.json` is exported from Blender and says where the candles, wheel, windows, bulbs, chameleons, fire, lamps and tarot cards are.
-`public/js/art.js` lists the picture files. **The current pictures are stand-ins** from room version 5, which is not final yet.
+`public/js/art.js` lists the picture files. **The current pictures are stand-ins** from room version 6, which is not final yet.
 
 The weather comes from the US National Weather Service, which is free and needs no key. The page asks the
 station at Beverly airport, then Boston, every 10 minutes. If neither answers, the sky is dry and partly cloudy.
