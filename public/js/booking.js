@@ -107,16 +107,21 @@ export function createBooking(currentTime) {
         oninput: (event) => { choice[name] = event.target.value; },
       }),
     ]);
-    show('Who are the cards for?', 3, () => chooseNight(), [
-      summary(),
-      make('form', {
-        onsubmit: (event) => { event.preventDefault(); finish(); },
-      }, [
-        field('Your name', 'name', 'text'),
-        field('Your email', 'email', 'email'),
-        make('button', { type: 'submit', className: 'reserve', textContent: 'Reserve my reading' }),
-      ]),
+    // Handled here rather than as a form submission, which some embedded previews block.
+    const form = make('form', {
+      onsubmit: (event) => event.preventDefault(),
+      onkeydown: (event) => {
+        if (event.key !== 'Enter' || event.target.tagName !== 'INPUT') return;
+        event.preventDefault();
+        reserve();
+      },
+    }, [
+      field('Your name', 'name', 'text'),
+      field('Your email', 'email', 'email'),
+      button({ className: 'reserve', textContent: 'Reserve my reading' }, [], () => reserve()),
     ]);
+    const reserve = () => { if (form.reportValidity()) finish(); };
+    show('Who are the cards for?', 3, () => chooseNight(), [summary(), form]);
   }
 
   function finish() {
