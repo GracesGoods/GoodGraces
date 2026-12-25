@@ -23,6 +23,8 @@ export function fromSalemClock(clock) {
 /** Counts days, so two times on the same Salem date give the same number. */
 export const salemDay = (time) => Math.floor(toSalemClock(time) / DAY);
 
+export const isDecember = (time) => new Date(toSalemClock(time)).getUTCMonth() === 11;
+
 /** The moments a Salem date begins and ends. */
 export function salemDayBounds(time) {
   const day = salemDay(time);

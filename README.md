@@ -18,6 +18,7 @@ Then open http://localhost:3000. There is nothing to install first. Press Ctrl+C
 - **Spooky messages:** `public/data/spooky-messages.json`
 - **Turning features on or off for testing:** `public/config.js`
 - **Tarot cards:** the names and meanings are in `public/data/tarot-cards.json` and the pictures are in `public/art/tarot/`. `SOURCE.md` there says where the pictures came from and how to swap the deck.
+- **The "What is Tarot?" text:** `public/index.html`, under `about-tarot`. It is a draft that Grace should check.
 - **The words on the hanging signs, and the page each one opens:** `public/js/sign-list.js`. A sign without a page does nothing yet.
 
 The test switches also work in the address bar, for one visit at a time:
@@ -27,6 +28,9 @@ The test switches also work in the address bar, for one visit at a time:
 | `/?alwaysPlayIntro=1` | Plays the dark opening again. It normally plays once per browser session. |
 | `/?skipGreeting=1&alwaysPlayIntro=1` | Goes straight to the spooky messages |
 | `/?stringLights=0&sign=0&candle=0` | Turns those features off |
+| `/?weather=snow` | Makes it snow. Also `rain` and `clear`. Normally it follows the live weather in Salem. |
+| `/?santaHats=on` | Puts the Santa hats on, or `off`. Normally they appear in December. |
+| `/?fire=0` | Puts out the fireplace |
 | `/?visitor=tomorrow&alwaysPlayIntro=1` | Greets a made-up visitor with a reading tomorrow |
 | `/?pretendNow=2026-10-31T20:00:00-04:00` | Shows the moon and greeting for that moment |
 
@@ -39,8 +43,11 @@ The room is a set of still pictures made in Blender, stacked with live layers. T
 clear window glass. The string lights, signs, horoscope wheel and flames are in front. The beam is fixed to the top of the window
 and the table to the bottom. Nothing is stretched: a wider window shows more of the room.
 
-`public/art/layout.json` is exported from Blender and says where the candles, wheel, windows, bulbs, chameleons and tarot cards are.
+`public/art/layout.json` is exported from Blender and says where the candles, wheel, windows, bulbs, chameleons, fire, lamps and tarot cards are.
 `public/js/art.js` lists the picture files. **The current pictures are stand-ins** from room version 4, which is not final yet.
+
+The weather comes from the US National Weather Service, which is free and needs no key. The page asks the
+station at Beverly airport, then Boston, every 10 minutes. If neither answers, the sky stays dry.
 
 ## Not connected yet
 

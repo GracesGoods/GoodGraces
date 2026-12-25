@@ -7,8 +7,12 @@
 // wheel  the turning part of the horoscope wheel, square and centered on its hub
 // symbols the same square with only the symbols, white, for the glow
 // palm   only the lit tubes of the palm reader's neon sign
-// shelfChameleon  8 walking frames side by side
+// shelfChameleon  walking frames side by side; layout.json says how many
 // tableChameleon  10 frames side by side, from asleep to head up
+// shelfHat, tableHat  the Santa hats alone, frame for frame like the chameleons
+// candlelitHat  the sleeping chameleon's hat by candlelight, cropped like the candle picture
+// tree, vines   outside the windows, behind and in front of the snow and rain
+// fireFront     whatever stands in front of the flames in the fireplace
 //
 // frame.bottom is the line, in full-size picture pixels, that meets the bottom of a
 // typical window. frame.minWidth always stays in view.
@@ -23,6 +27,12 @@ export const ART = {
     palm: 'art/palm-neon-wide.webp',
     shelfChameleon: 'art/shelf-chameleon-wide.webp',
     tableChameleon: 'art/table-chameleon-wide.webp',
+    shelfHat: 'art/shelf-chameleon-hat-wide.webp',
+    tableHat: 'art/table-chameleon-hat-wide.webp',
+    candlelitHat: 'art/candlelit-hat-wide.webp',
+    tree: 'art/tree-wide.webp',
+    vines: 'art/vines-wide.webp',
+    fireFront: 'art/fire-front-wide.webp',
   },
   phone: {
     frame: { bottom: 1849, minWidth: 780 },
@@ -34,6 +44,12 @@ export const ART = {
     palm: 'art/palm-neon-phone.webp',
     shelfChameleon: 'art/shelf-chameleon-phone.webp',
     tableChameleon: 'art/table-chameleon-phone.webp',
+    shelfHat: 'art/shelf-chameleon-hat-phone.webp',
+    tableHat: 'art/table-chameleon-hat-phone.webp',
+    candlelitHat: 'art/candlelit-hat-phone.webp',
+    tree: 'art/tree-phone.webp',
+    vines: 'art/vines-phone.webp',
+    fireFront: 'art/fire-front-phone.webp',
   },
 };
 

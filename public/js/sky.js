@@ -76,6 +76,11 @@ function drawMoon(canvas, pixels, angle) {
   return pad;
 }
 
+/** The top and bottom of the part of the room picture that has windows. */
+export function skyBand({ window_glass: glass }) {
+  return [Math.min(...glass.map(({ y }) => y)) - MARGIN, Math.max(...glass.map(({ y, h }) => y + h)) + MARGIN];
+}
+
 /** The live sky behind the window glass. */
 export function createSky(currentTime) {
   let scene = null;
@@ -87,8 +92,7 @@ export function createSky(currentTime) {
   function layout(next) {
     const { positions, width, density, scale, inRoom } = next;
     const glass = positions.window_glass;
-    const top = Math.min(...glass.map((pane) => pane.y)) - MARGIN;
-    const bottom = Math.max(...glass.map((pane) => pane.y + pane.h)) + MARGIN;
+    const [top, bottom] = skyBand(positions);
     const height = (bottom - top) * scale;
     const skyTop = inRoom(0, top)[1];
     scene = { ...next, height };

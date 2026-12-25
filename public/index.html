@@ -27,17 +27,25 @@
       </div>
       <div id="clouds-near" class="clouds"></div>
     </div>
+    <img id="tree" alt="">
+    <div id="weather" aria-hidden="true"></div>
+    <img id="vines" alt="">
     <img id="room" alt="">
+    <canvas id="fire" aria-hidden="true"></canvas>
+    <img id="fire-front" alt="">
+    <canvas id="fire-glow" aria-hidden="true"></canvas>
+    <div id="lamps" aria-hidden="true"></div>
     <button id="wheel" type="button" aria-label="Spin the horoscope wheel">
       <span id="wheel-disc"><img id="wheel-face" alt=""><img id="wheel-glow" alt=""></span>
     </button>
     <img id="palm-neon" alt="">
-    <button id="table-chameleon" class="critter" type="button" aria-label="Wake the chameleon on the table"><img id="table-chameleon-strip" alt=""></button>
+    <button id="table-chameleon" class="critter" type="button" aria-label="Wake the chameleon on the table"><img id="table-chameleon-strip" alt=""><img id="table-chameleon-hat" alt=""></button>
     <div id="tarot-cards"></div>
     <div id="background-candles" aria-hidden="true"></div>
     <img id="beam" alt="">
+    <canvas id="mini-lights" aria-hidden="true"></canvas>
     <canvas id="string-lights" aria-hidden="true"></canvas>
-    <button id="shelf-chameleon" class="critter" type="button" aria-label="Nudge the chameleon on the lights"><img id="shelf-chameleon-strip" alt=""></button>
+    <button id="shelf-chameleon" class="critter" type="button" aria-label="Nudge the chameleon on the lights"><img id="shelf-chameleon-strip" alt=""><img id="shelf-chameleon-hat" alt=""></button>
     <nav id="signs" aria-label="Main"></nav>
     <svg id="tongue" aria-hidden="true"><line/><circle/></svg>
     <svg id="dragonfly" viewBox="-50 -50 100 100" aria-hidden="true">
@@ -53,11 +61,21 @@
       </g>
     </svg>
     <div id="darkness"></div>
-    <img id="candlelight" alt="">
+    <div id="candlelight"><img id="candlelit-table" alt=""><img id="candlelit-hat" alt=""></div>
     <canvas id="flame-glow" aria-hidden="true"></canvas>
     <canvas id="flame" aria-hidden="true"></canvas>
     <div id="greeting" aria-live="polite"></div>
     <p id="spooky" class="ghostly" style="margin:0"></p>
+    <!-- Draft text. Grace has not checked it yet. -->
+    <article id="about-tarot" class="section" role="dialog" aria-modal="true" aria-labelledby="about-tarot-title" tabindex="-1">
+      <div>
+        <h2 id="about-tarot-title">What is Tarot?</h2>
+        <p>Tarot is a deck of 78 illustrated cards. It began as a card game in Italy in the 1400s, and since the 1700s people have used it to look for insight into their lives.</p>
+        <p>The 22 cards of the Major Arcana, such as The Fool, The Lovers and Death, stand for life&rsquo;s big turning points. The 56 cards of the Minor Arcana are about everyday life, in four suits: Wands for passion and drive, Cups for feelings, Swords for thoughts and conflict, and Pentacles for work, home and money.</p>
+        <p>In a reading, you bring a question or simply an open mind. The cards are shuffled and laid out, and each one takes its meaning from its picture, its place, and the cards around it. The reader weaves them into a story about where you are and where you may be heading.</p>
+        <p>Tarot does not fix your future. It shines a light on the path, and you choose where to walk.</p>
+      </div>
+    </article>
     <div id="reading" role="dialog" aria-modal="true" aria-labelledby="card-name" aria-describedby="card-meaning" tabindex="-1" hidden>
       <div id="card-place"><div id="card"><img id="card-back" alt=""><img id="card-face" alt=""></div></div>
       <section>

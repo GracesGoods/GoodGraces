@@ -38,6 +38,30 @@
 
   --background-candle-brightness: 1; /* 0 to 1, the candles around the room */
 
+  /* Mini white lights along the beam */
+  --mini-light-color: #ffe9c4;
+  --mini-light-brightness: 0.85;   /* 0 to 1, the glow */
+
+  /* Snow and rain outside the windows */
+  --snow-color: #ffffff;
+  --snow-speed: 1;                 /* 2 is twice as fast */
+  --rain-color: #bcd0ff;
+  --rain-speed: 1;
+
+  /* Fireplace and lamp */
+  --fire-brightness: 1;            /* 0 to 1 */
+  --fire-speed: 1;
+  --fire-glow-color: #ff8a2b;
+  --lamp-brightness: 0.55;         /* 0 to 1, the glow */
+  --lamp-glow-color: #ffd9a0;
+
+  /* Information sections */
+  --section-font: "IM Fell English", Georgia, serif;
+  --section-title-color: #f1ddb0;
+  --section-text-color: #ece6ff;
+  --section-room-dim: 0.84;        /* 0 to 1, how dark the room gets behind one */
+  --section-fade-time: 0.5s;
+
   /* Horoscope wheel */
   --wheel-push: 1;                 /* 2 spins twice as hard with each tap */
   --wheel-glow-color: #ffb52e;

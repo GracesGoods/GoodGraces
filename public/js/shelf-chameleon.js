@@ -2,15 +2,14 @@ import { createPath } from './path.js';
 import { cssNumber } from './settings.js';
 import { createStrip } from './strip.js';
 
-const FRAMES = 8;
 const STEPS = [2, 4];         // how many walking cycles one click is worth
-const CYCLE_TIME = 0.9;       // seconds
+const CYCLE_TIME = 1.3;       // seconds
 const SLOPE_REACH = 0.3;      // the body follows the string's slope over this much of its length
 
 /** The chameleon hanging from the lights. A click sends it a short way along them. */
 export function createShelfChameleon() {
   const element = document.getElementById('shelf-chameleon');
-  const show = createStrip(element, FRAMES);
+  let show = null;
   let scene = null;
   let art = null;
   let path = null;
@@ -31,7 +30,7 @@ export function createShelfChameleon() {
     const [left, top] = inRoom(x - art.grip[0], y - art.grip[1]);
     element.style.transform = `translate(${left}px, ${top}px) rotate(${slope(d) - slope(rest)}rad)`;
     element.style.transformOrigin = `${art.grip[0] * scale}px ${art.grip[1] * scale}px`;
-    show(Math.floor((((walked % 1) + 1) % 1) * FRAMES + 0.001) % FRAMES);
+    show(Math.floor((((walked % 1) + 1) % 1) * art.frames + 0.001) % art.frames);
   }
 
   element.addEventListener('click', () => {
@@ -66,6 +65,7 @@ export function createShelfChameleon() {
       scene = next;
       if (changed) {
         art = next.positions.shelf_chameleon;
+        show = createStrip(element, art.frames);
         path = createPath(art.path);
         rest = path.nearest([art.x + art.grip[0], art.y + art.grip[1]]);
         walked = 0;

@@ -1,10 +1,15 @@
 import { createBackgroundCandles } from './background-candles.js';
+import { createFire } from './fire.js';
 import { createFlame } from './flame.js';
 import { buildGreeting } from './greeting.js';
+import { createLamps } from './lamps.js';
+import { createMiniLights } from './mini-lights.js';
+import { isDecember } from './salem-time.js';
 import { cssTime, readConfig, wait } from './settings.js';
 import { createShelfChameleon } from './shelf-chameleon.js';
 import { createSigns } from './signs.js';
 import { createSky } from './sky.js';
+import { createSnowAndRain } from './snow-and-rain.js';
 import { createStage } from './stage.js';
 import { createStringLights } from './string-lights.js';
 import { createTableChameleon } from './table-chameleon.js';
@@ -23,9 +28,13 @@ const currentTime = () => (Number.isNaN(pretend) ? Date.now() : pretend + Date.n
 
 const flame = createFlame();
 const sky = config.sky ? createSky(currentTime) : null;
+const weather = config.sky ? createSnowAndRain(config.weather) : null;
+const fire = config.fire ? createFire() : null;
+const miniLights = config.stringLights ? createMiniLights() : null;
 const stringLights = config.stringLights ? createStringLights() : null;
 const signs = createSigns({ showMain: config.sign });
 const wheel = createWheel();
+const lamps = createLamps();
 const chameleons = [createShelfChameleon(), createTableChameleon()];
 const backgroundCandles = config.candle ? createBackgroundCandles() : null;
 let tarot = null;
@@ -33,10 +42,11 @@ let spooky = null;
 let scene = null;
 
 if (!config.sky) $('sky').style.display = 'none';
+if (!config.fire) $('fire-glow').style.display = 'none';
 
 function onLayout(next) {
   scene = next;
-  for (const layer of [flame, sky, stringLights, signs, wheel, tarot, ...chameleons, backgroundCandles, spooky]) if (layer) layer.layout(scene);
+  for (const layer of [flame, sky, weather, fire, lamps, miniLights, stringLights, signs, wheel, tarot, ...chameleons, backgroundCandles, spooky]) if (layer) layer.layout(scene);
 }
 
 // A session cookie covers every tab and is forgotten when the browser closes.
@@ -53,6 +63,7 @@ function lightTheRoom() {
   if (config.candle) flame.light();
   if (stringLights) stringLights.start();
   if (sky) sky.start();
+  if (fire) fire.start();
   tarot.start();
   rememberIntro();
 }
@@ -104,7 +115,8 @@ async function open() {
 
   tarot = await createTarot();
   await fonts; // the sign is measured during layout
-  await createStage(onLayout);
+  const hats = config.santaHats === 'december' ? isDecember(currentTime()) : config.santaHats === 'on';
+  await createStage(onLayout, { hats });
   if (playing) {
     const list = await messages;
     await darkness;

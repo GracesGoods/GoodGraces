@@ -1,6 +1,7 @@
 import { FallingSigns } from './falling-signs.js';
 import { cssNumber, cssText } from './settings.js';
 import { layoutSigns } from './sign-layout.js';
+import { createSection } from './section.js';
 import { MAIN_SIGN, SIGNS } from './sign-list.js';
 import { grainTexture, chainTexture } from './sign-textures.js';
 
@@ -35,8 +36,13 @@ export function createSigns({ showMain }) {
   root.style.setProperty('--grain', `url(${grainTexture()})`);
 
   function createBoard(sign, parent, tag) {
-    const element = make(tag || (sign.page ? 'a' : 'div'), 'board', parent);
+    const element = make(tag || (sign.page ? 'a' : sign.section ? 'button' : 'div'), 'board', parent);
     if (sign.page) element.href = sign.page;
+    if (sign.section) {
+      const section = createSection(sign.section);
+      element.type = 'button';
+      element.addEventListener('click', () => section.open(element));
+    }
     element.id = `sign-${sign.id}`;
     const chains = [make('i', 'chain', element), make('i', 'chain', element)];
     chains.forEach((chain) => { chain.style.backgroundImage = chainImage; });

@@ -30,8 +30,9 @@ function place(element, x, y, w, h) {
 /**
  * Lays out the pictures and keeps them laid out as the window changes.
  * onLayout(scene) runs after every change so the live layers can follow.
+ * The chameleons' Santa hats are only loaded when they are worn.
  */
-export async function createStage(onLayout) {
+export async function createStage(onLayout, { hats }) {
   const stage = $('stage');
   const layout = await (await fetch('art/layout.json')).json();
   let request = 0;
@@ -50,12 +51,16 @@ export async function createStage(onLayout) {
     place($('beam'), left, beamTop, w, h);
     cropped('candlelight', positions.candlelit_table);
     cropped('palm-neon', positions.palm_neon);
+    cropped('tree', positions.tree);
+    cropped('vines', positions.vines);
+    cropped('fire-front', positions.fire_front);
     onLayout({
       view, width, height, scale, positions, roomReady,
       density: Math.min(window.devicePixelRatio || 1, MAX_DENSITY),
       beamHeight: (positions.beam_y[1] - positions.beam_y[0]) * scale,
-      // Turns a position in the room picture into a position in the window.
+      // Turn a position in the room or beam picture into a position in the window.
       inRoom: (x, y) => [left + x * scale, roomTop + y * scale],
+      onBeam: (x, y) => [left + x * scale, beamTop + y * scale],
     });
   }
 
@@ -78,6 +83,8 @@ export async function createStage(onLayout) {
       'wheel-face': load(art.wheel), 'wheel-glow': load(art.symbols),
       'palm-neon': load(art.palm),
       'shelf-chameleon-strip': load(art.shelfChameleon), 'table-chameleon-strip': load(art.tableChameleon),
+      tree: load(art.tree), vines: load(art.vines), 'fire-front': load(art.fireFront),
+      ...(hats && { 'shelf-chameleon-hat': load(art.shelfHat), 'table-chameleon-hat': load(art.tableHat) }),
     };
     const showRoom = async () => {
       const ready = await Promise.all(Object.entries(pictures).map(async ([id, src]) => [id, await src]));
@@ -85,11 +92,13 @@ export async function createStage(onLayout) {
     };
 
     const candle = await load(art.candle);
+    const candlelitHat = hats && await load(art.candlelitHat);
     const lit = document.documentElement.classList.contains('lit');
     const showing = showRoom();
     if (lit) await showing;
     if (mine !== request) return;
-    show('candlelight', candle);
+    show('candlelit-table', candle);
+    if (hats) show('candlelit-hat', candlelitHat);
     if (view === shownView) { roomReady = showing; return; }
     shownView = view;
     roomReady = showing;

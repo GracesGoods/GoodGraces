@@ -2,6 +2,7 @@ import { createDeck, rememberCard } from './deck.js';
 import { cssTime } from './settings.js';
 
 const CARD_BACK = 'art/tarot/back.webp';
+const FLIGHT_STEPS = 60;
 const $ = (id) => document.getElementById(id);
 
 /** The tarot cards on the table: a click sends one up to the visitor with its meaning. */
@@ -22,13 +23,22 @@ export async function createTarot() {
     next.ready = image.decode().catch(() => console.warn(`Could not load ${next.picture}`));
   }
 
-  /** The transform that lays the big card on the one that was clicked. */
-  function onTable() {
+  /** The card's way up from the one that was clicked, as evenly timed still positions. */
+  function flightPath() {
     const from = origin.getBoundingClientRect();
     const to = $('card-place').getBoundingClientRect();
     const x = from.left + from.width / 2 - to.left - to.width / 2;
     const y = from.top + from.height / 2 - to.top - to.height / 2;
-    return `translate3d(${x}px, ${y}px, 0) rotateX(62deg) rotateY(180deg) scale(${from.width / to.width})`;
+    const small = from.width / to.width;
+    // One unbroken curve from start to finish, so the speed never jumps.
+    return Array.from({ length: FLIGHT_STEPS + 1 }, (_, i) => {
+      const t = (i / FLIGHT_STEPS) ** 0.72;       // sooner off the table, longer to settle
+      const left = 1 - t ** 3 * (10 - 15 * t + 6 * t * t);
+      return {
+        transform: `translate3d(${x * left}px, ${y * left}px, 0) rotateX(${62 * left}deg) `
+          + `rotateY(${180 * left}deg) scale(${small ** left})`,
+      };
+    });
   }
 
   async function pick(event) {
@@ -44,17 +54,13 @@ export async function createTarot() {
     $('card-meaning').textContent = shown.meaning;
     reading.hidden = false;
     reading.focus({ preventScroll: true });
-    const start = onTable();
+    const path = flightPath();
     reading.classList.add('open');
-    const flight = card.animate([
-      { transform: start, easing: 'cubic-bezier(.3, 0, .5, 1)' },
-      { transform: 'translate3d(0, -4%, 0) rotateX(12deg) rotateY(40deg) scale(.92)', offset: 0.7, easing: 'ease-out' },
-      { transform: 'none' },
-    ], { duration: cssTime('--card-rise-time') });
-    prepare();
+    const flight = card.animate(path, { duration: cssTime('--card-rise-time') });
     await new Promise((resolve) => { flight.onfinish = resolve; });
     state = 'reading';
     reading.classList.add('readable');
+    prepare(); // after the flight, so that loading a picture cannot make it stutter
   }
 
   async function dismiss() {
