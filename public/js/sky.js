@@ -140,7 +140,10 @@ export function createSky(currentTime) {
       const seen = Math.min(pane.w, artWidth - pane.x); // part of the glass inside the picture
       const size = 50 * scale;
       const pad = drawMoon($('moon'), size * density, moonAngle(currentTime()));
-      const [x, y] = inRoom(pane.x + seen * (seen < pane.w ? 0.5 : 0.26), pane.y + pane.h * 0.19);
+      // Drop to a lower pane when the climbing chameleon would hang in front of it.
+      const lizard = positions.chameleon_on_lights;
+      const hidden = lizard.y + lizard.h > pane.y && lizard.x < pane.x + pane.w && lizard.x + lizard.w > pane.x;
+      const [x, y] = inRoom(pane.x + seen * (seen < pane.w ? 0.5 : 0.26), pane.y + pane.h * (hidden ? 0.5 : 0.19));
       Object.assign($('moon').style, {
         width: `${size * pad}px`, height: `${size * pad}px`,
         left: `${x - size * pad / 2}px`, top: `${y - skyTop - size * pad / 2}px`,

@@ -17,6 +17,7 @@ Then open http://localhost:3000. There is nothing to install first. Press Ctrl+C
 - **Colors, fonts, brightness, speeds and pauses:** `public/css/settings.css`
 - **Spooky messages:** `public/data/spooky-messages.json`
 - **Turning features on or off for testing:** `public/config.js`
+- **The page each hanging sign opens:** `public/js/links.js`. A sign without a page is not clickable yet.
 
 The test switches also work in the address bar, for one visit at a time:
 

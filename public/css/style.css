@@ -75,6 +75,12 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 /* No decorative animation runs until the room is lit. */
 .lit .clouds, .lit #sign::after { animation-play-state: running; }
 
+/* Clickable areas over the hanging signs, only once the room is lit */
+#links { top: 0; left: 0; visibility: hidden; }
+.lit #links { visibility: visible; }
+#links a { position: absolute; }
+#links a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
 /* Candle */
 #candlelight, #flame-glow, #flame { opacity: 0; will-change: opacity; }
 

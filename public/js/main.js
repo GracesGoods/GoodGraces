@@ -4,6 +4,7 @@ import { cssTime, readConfig, wait } from './settings.js';
 import { createSky } from './sky.js';
 import { createStage } from './stage.js';
 import { createStringLights } from './string-lights.js';
+import { createLinks } from './links.js';
 import { getVisitor } from './visitor.js';
 import { createSpookyMessages, showGreeting } from './words.js';
 
@@ -18,6 +19,7 @@ const currentTime = () => (Number.isNaN(pretend) ? Date.now() : pretend + Date.n
 const flame = createFlame();
 const sky = config.sky ? createSky(currentTime) : null;
 const stringLights = config.stringLights ? createStringLights() : null;
+const links = createLinks();
 let spooky = null;
 let scene = null;
 
@@ -37,7 +39,7 @@ function layoutSign({ positions, onBeam, scale }) {
 
 function onLayout(next) {
   scene = next;
-  for (const layer of [flame, sky, stringLights, spooky]) if (layer) layer.layout(scene);
+  for (const layer of [flame, sky, stringLights, links, spooky]) if (layer) layer.layout(scene);
   layoutSign(scene);
 }
 

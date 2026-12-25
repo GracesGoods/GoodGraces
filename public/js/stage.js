@@ -49,7 +49,7 @@ export async function createStage(onLayout) {
     // The old picture stays up until the new one is ready, so nothing blinks.
     const room = load(pick(art.room, w * density));
     const beam = load(pick(art.beam, w * density));
-    const candle = await load(art.candle.src);
+    const candle = await load(art.candle);
     const showRoom = async () => {
       const [roomSrc, beamSrc] = await Promise.all([room, beam]);
       if (mine !== request) return;
@@ -64,8 +64,8 @@ export async function createStage(onLayout) {
     if (mine !== request) return;
 
     if ($('candlelight').getAttribute('src') !== candle) $('candlelight').src = candle;
-    place($('candlelight'), left + art.candle.x * scale, roomTop + art.candle.y * scale,
-      art.candle.w * scale, art.candle.h * scale);
+    const crop = positions.candlelit_table;
+    place($('candlelight'), left + crop.x * scale, roomTop + crop.y * scale, crop.w * scale, crop.h * scale);
 
     onLayout({
       width, height, density, scale, positions, roomReady,
