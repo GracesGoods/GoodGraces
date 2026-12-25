@@ -18,8 +18,9 @@ Then open http://localhost:3000. There is nothing to install first. Press Ctrl+C
 - **Spooky messages:** `public/data/spooky-messages.json`
 - **Turning features on or off for testing:** `public/config.js`
 - **Tarot cards:** the names and meanings are in `public/data/tarot-cards.json` and the pictures are in `public/art/tarot/`. `SOURCE.md` there says where the pictures came from and how to swap the deck.
-- **The "What is Tarot?" text:** `public/index.html`, under `about-tarot`. It is a draft that Grace should check.
-- **The words on the hanging signs, and the page each one opens:** `public/js/sign-list.js`. A sign without a page does nothing yet.
+- **The "What is Tarot?" text:** `public/index.html`, under `about-tarot`. "Who is Grace?" is under `about-grace`, with the picture in `public/art/grace.webp`. It is a draft that Grace should check.
+- **The words on the hanging signs, and the page each one opens:** `public/js/sign-list.js`. The words each one shows are in `public/index.html`.
+- **Booking prototype:** the sample readings and hours are in `public/js/booking-options.js`. Nothing typed into it is saved or sent.
 
 The test switches also work in the address bar, for one visit at a time:
 
@@ -30,6 +31,7 @@ The test switches also work in the address bar, for one visit at a time:
 | `/?stringLights=0&sign=0&candle=0` | Turns those features off |
 | `/?weather=light snow and fog` | Shows the weather you describe. Try `clear`, `partly cloudy`, `cloudy`, `fog` or `heavy rain`. Normally it follows the live weather in Salem. |
 | `/?santaHats=on` | Puts the Santa hats on, or `off`. Normally they appear in December. |
+| `/?elf=on` | Shows the elf on the shelf, or `off`. Normally he appears in December. |
 | `/?fire=0` | Puts out the fireplace |
 | `/?visitor=tomorrow&alwaysPlayIntro=1` | Greets a made-up visitor with a reading tomorrow |
 | `/?pretendNow=2026-10-31T20:00:00-04:00` | Shows the moon and greeting for that moment |
@@ -43,7 +45,7 @@ The room is a set of still pictures made in Blender, stacked with live layers. T
 clear window glass. The string lights, signs, horoscope wheel and flames are in front. The beam is fixed to the top of the window
 and the table to the bottom. Nothing is stretched: a wider window shows more of the room.
 
-`public/art/layout.json` is exported from Blender and says where the candles, wheel, windows, bulbs, chameleons, fire, lamps and tarot cards are.
+`public/art/layout.json` is exported from Blender and says where the candles, wheel, windows, bulbs, chameleons, dog, elf, fire, lamps and tarot cards are.
 `public/js/art.js` lists the picture files. **The current pictures are stand-ins** from room version 7, which is not final yet.
 
 The weather comes from the US National Weather Service, which is free and needs no key. The page asks the

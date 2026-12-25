@@ -1,5 +1,7 @@
 import { createBackgroundCandles } from './background-candles.js';
+import { createBooking } from './booking.js';
 import { showCloudsAndFog } from './clouds-and-fog.js';
+import { createDog } from './dog.js';
 import { createFire } from './fire.js';
 import { createFlame } from './flame.js';
 import { buildGreeting } from './greeting.js';
@@ -35,9 +37,10 @@ const fire = config.fire ? createFire() : null;
 const miniLights = config.stringLights ? createMiniLights() : null;
 const stringLights = config.stringLights ? createStringLights() : null;
 const signs = createSigns({ showMain: config.sign });
+createBooking(currentTime);
 const wheel = createWheel();
 const lamps = createLamps();
-const chameleons = [createShelfChameleon(), createTableChameleon()];
+const animals = [createShelfChameleon(), createTableChameleon(), createDog()];
 const backgroundCandles = config.candle ? createBackgroundCandles() : null;
 let tarot = null;
 let spooky = null;
@@ -53,7 +56,7 @@ if (!config.fire) $('fire-glow').style.display = 'none';
 
 function onLayout(next) {
   scene = next;
-  for (const layer of [flame, sky, weather, fire, lamps, miniLights, stringLights, signs, wheel, tarot, ...chameleons, backgroundCandles, spooky]) if (layer) layer.layout(scene);
+  for (const layer of [flame, sky, weather, fire, lamps, miniLights, stringLights, signs, wheel, tarot, ...animals, backgroundCandles, spooky]) if (layer) layer.layout(scene);
 }
 
 // A session cookie covers every tab and is forgotten when the browser closes.
@@ -122,8 +125,8 @@ async function open() {
 
   tarot = await createTarot();
   await fonts; // the sign is measured during layout
-  const hats = config.santaHats === 'december' ? isDecember(currentTime()) : config.santaHats === 'on';
-  await createStage(onLayout, { hats });
+  const isOut = (when) => (when === 'december' ? isDecember(currentTime()) : when === 'on');
+  await createStage(onLayout, { hats: isOut(config.santaHats), elf: isOut(config.elf) });
   if (playing) {
     const list = await messages;
     await darkness;

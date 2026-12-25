@@ -14,6 +14,8 @@
 // candlelitHat  the sleeping baby chameleon's hat by candlelight, cropped like the candle picture
 // tree, vines   outside the windows, behind and in front of the snow and rain
 // fireFront     whatever stands in front of the flames in the fireplace
+// dog    12 frames side by side, from asleep to a panting smile
+// elf    the elf on the shelf, for December
 //
 // frame.bottom is the line, in full-size picture pixels, that meets the bottom of a
 // typical window. frame.minWidth always stays in view.
@@ -36,6 +38,8 @@ export const ART = {
     tree: 'art/tree-wide.webp',
     vines: 'art/vines-wide.webp',
     fireFront: 'art/fire-front-wide.webp',
+    dog: 'art/dog-wide.webp',
+    elf: 'art/elf-wide.webp',
   },
   phone: {
     frame: { bottom: 1849, minWidth: 780 },
@@ -55,6 +59,8 @@ export const ART = {
     tree: 'art/tree-phone.webp',
     vines: 'art/vines-phone.webp',
     fireFront: 'art/fire-front-phone.webp',
+    dog: 'art/dog-phone.webp',
+    elf: 'art/elf-phone.webp',
   },
 };
 

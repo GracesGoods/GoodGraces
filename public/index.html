@@ -37,6 +37,8 @@
     <canvas id="fire-glow" aria-hidden="true"></canvas>
     <img id="fire-front" alt="">
     <div id="lamps" aria-hidden="true"></div>
+    <img id="elf" alt="">
+    <button id="dog" class="critter" type="button" aria-label="Wake the dog"><img id="dog-strip" alt=""></button>
     <button id="wheel" type="button" aria-label="Spin the horoscope wheel">
       <span id="wheel-disc"><img id="wheel-face" alt=""><img id="wheel-glow" alt=""></span>
     </button>
@@ -76,6 +78,23 @@
         <p>The 22 cards of the Major Arcana, such as The Fool, The Lovers and Death, stand for life&rsquo;s big turning points. The 56 cards of the Minor Arcana are about everyday life, in four suits: Wands for passion and drive, Cups for feelings, Swords for thoughts and conflict, and Pentacles for work, home and money.</p>
         <p>In a reading, you bring a question or simply an open mind. The cards are shuffled and laid out, and each one takes its meaning from its picture, its place, and the cards around it. The reader weaves them into a story about where you are and where you may be heading.</p>
         <p>Tarot does not fix your future. It shines a light on the path, and you choose where to walk.</p>
+      </div>
+    </article>
+    <article id="about-grace" class="section" role="dialog" aria-modal="true" aria-label="Who is Grace?" tabindex="-1">
+      <div>
+        <div class="frame"><img data-src="art/grace.webp" alt="Grace smiling and hugging a fluffy black and white dog"></div>
+        <p>She&rsquo;s awesome</p>
+      </div>
+    </article>
+    <article id="out-of-stock" class="section" role="dialog" aria-modal="true" aria-labelledby="out-of-stock-title" tabindex="-1">
+      <div><h2 id="out-of-stock-title">Out of Stock</h2></div>
+    </article>
+    <!-- A prototype. js/booking.js fills in the page. -->
+    <article id="booking" class="section" role="dialog" aria-modal="true" aria-labelledby="booking-title" tabindex="-1" data-stays>
+      <div>
+        <button class="close" type="button" aria-label="Close">&times;</button>
+        <div id="booking-page"></div>
+        <p class="note">This is a prototype. Nothing is booked, saved or sent.</p>
       </div>
     </article>
     <div id="reading" role="dialog" aria-modal="true" aria-labelledby="card-name" aria-describedby="card-meaning" tabindex="-1" hidden>

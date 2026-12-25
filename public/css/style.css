@@ -35,7 +35,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 #stage img:not([src]) { display: none; } /* not loaded, such as the Santa hats outside December */
 
 /* Only the room itself takes clicks. */
-#stage > canvas, #tree, #fog, #weather, #vines, #fire-front, #lamps, #beam, #candlelight, #flame-glow, #greeting, #spooky, #palm-neon, #tongue, #dragonfly { pointer-events: none; }
+#stage > canvas, #tree, #fog, #weather, #vines, #fire-front, #elf, #lamps, #beam, #candlelight, #flame-glow, #greeting, #spooky, #palm-neon, #tongue, #dragonfly { pointer-events: none; }
 
 /* Everything is painted beneath this from the start, so removing it lights the
    whole room within a single frame. */
@@ -99,6 +99,59 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 }
 .section h2 { margin: 0 0 0.5em; text-align: center; font-size: 2em; line-height: 1.1; font-weight: 400; color: var(--section-title-color); }
 .section p { margin: 0 0 0.8em; }
+#about-grace > div { width: auto; text-align: center; }
+#about-grace p { margin: 0.7em 0 0; font-size: 1.7em; line-height: 1.1; color: var(--section-title-color); }
+.frame {
+  display: inline-block; padding: 14px; background: var(--frame-color);
+  background-image: linear-gradient(135deg, rgba(255, 240, 190, 0.65), rgba(60, 30, 0, 0.35) 30%, rgba(255, 235, 180, 0.45) 52%, rgba(60, 30, 0, 0.5) 78%, rgba(255, 240, 190, 0.35));
+  border-radius: 4px;
+  box-shadow: 0 12px 50px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(50, 25, 0, 0.55), inset 0 0 0 5px rgba(255, 235, 180, 0.35);
+}
+#stage .frame img { position: static; width: auto; height: auto; max-width: min(76vw, 620px); max-height: 66vh; box-shadow: 0 0 0 3px #2a1808; }
+
+/* Booking */
+#booking { cursor: default; }
+#booking > div {
+  box-sizing: border-box; width: min(94vw, 30em); padding: 1.4em 1.5em 1em; text-align: center;
+  font-size: clamp(16px, 0.5vw + 0.5vh + 8px, 22px); line-height: 1.35;
+  background: var(--booking-panel-color); border: 1px solid var(--booking-line-color); border-radius: 10px;
+}
+#booking h2 { margin: 0 0 0.6em; font-size: 1.7em; outline: 0; }
+#booking .step, #booking .note { margin: 0; font-size: 0.85em; opacity: 0.75; }
+#booking .step { min-height: 1.35em; }
+#booking .note { margin-top: 1.1em; }
+#booking .chosen { margin: 0.8em 0; }
+#booking button, #booking input {
+  margin: 0; font: inherit; color: inherit; border: 1px solid var(--booking-line-color); border-radius: 6px; background: transparent;
+  -webkit-appearance: none; appearance: none;
+}
+#booking button { cursor: pointer; }
+#booking button:disabled { opacity: 0.3; cursor: default; }
+#booking button:focus-visible, #booking input:focus { outline: 2px solid var(--section-title-color); outline-offset: 1px; }
+#booking .close { position: absolute; z-index: 1; top: 6px; right: 6px; width: 44px; height: 44px; padding: 0; border: 0; font-size: 1.7em; line-height: 1; }
+#booking .pick[aria-pressed="true"] { background: var(--booking-pick-color); border-color: var(--section-title-color); }
+@media (hover: hover) { #booking .pick:not(:disabled):hover { border-color: var(--section-title-color); } }
+#booking .readings button { display: block; width: 100%; margin-bottom: 0.6em; padding: 0.7em 1em; text-align: left; }
+#booking .readings strong { font-size: 1.2em; font-weight: 400; color: var(--section-title-color); }
+#booking .readings span { float: right; }
+#booking .readings em { display: block; }
+#booking .month { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4em; }
+#booking .month button { width: 44px; height: 44px; padding: 0; font-size: 1.5em; line-height: 1; }
+#booking .calendar { display: grid; grid-template-columns: repeat(7, 1fr); grid-gap: 4px; }
+#booking .calendar b { font-weight: 400; opacity: 0.7; }
+#booking .day { min-height: 44px; padding: 3px 0; line-height: 1.1; }
+#booking .moon { display: block; }
+#booking .moon svg { display: block; width: 15px; height: 15px; margin: 2px auto 0; fill: var(--booking-moon-color); }
+#booking .moon circle { fill: rgba(255, 255, 255, 0.13); }
+#booking .times { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 -4px; }
+#booking .times button { min-height: 44px; margin: 3px; padding: 0 0.55em; }
+#booking label { display: block; margin-bottom: 0.8em; text-align: left; }
+#booking input {
+  display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: 0.2em; padding: 0 0.6em;
+  background: rgba(255, 255, 255, 0.07); -webkit-user-select: text; user-select: text;
+}
+#booking .reserve { width: 100%; min-height: 48px; background: var(--booking-pick-color); }
+#booking .back { min-height: 44px; margin-top: 0.8em; padding: 0 1.2em; }
 
 /* Hanging signs. --k grows and shrinks the details along with the boards. */
 #signs { top: 0; left: 0; visibility: hidden; }
@@ -157,7 +210,7 @@ button.board, a.board { cursor: pointer; }
   filter: drop-shadow(0 0 3px var(--palm-color)) drop-shadow(0 0 12px var(--palm-color));
 }
 
-/* Chameleons, and the dragonfly */
+/* Chameleons, the dog, and the dragonfly */
 .critter { overflow: hidden; padding: 0; border: 0; background: none; cursor: pointer; visibility: hidden; -webkit-appearance: none; appearance: none; }
 .lit .critter { visibility: visible; }
 .critter:focus-visible { outline: 2px solid #fff; }

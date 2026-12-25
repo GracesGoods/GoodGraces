@@ -19,6 +19,9 @@ export default {
   // The chameleons' Santa hats: "december", "on" or "off".
   santaHats: 'december',
 
+  // The elf on the shelf: "december", "on" or "off".
+  elf: 'december',
+
   // Go straight from the candle lighting to the spooky messages.
   skipGreeting: false,
 
@@ -31,6 +34,6 @@ export default {
   visitor: 'none',
 
   // Pretend it is another moment, such as "2026-10-31T20:00:00-04:00".
-  // Affects the greeting, the moon and the Santa hats.
+  // Affects the greeting, the moon, the Santa hats, the elf and the booking dates.
   pretendNow: '',
 };

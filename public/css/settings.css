@@ -67,6 +67,13 @@
   --section-text-color: #ece6ff;
   --section-room-dim: 0.84;        /* 0 to 1, how dark the room gets behind one */
   --section-fade-time: 0.5s;
+  --frame-color: #b98a3a;          /* the picture frame around Grace */
+
+  /* Booking */
+  --booking-panel-color: rgba(28, 16, 38, 0.96);
+  --booking-line-color: #7d5f35;
+  --booking-pick-color: #6b3fa0;   /* whatever is chosen */
+  --booking-moon-color: #efe6c8;
 
   /* Horoscope wheel */
   --wheel-push: 1;                 /* 2 spins twice as hard with each tap */
@@ -95,6 +102,9 @@
   --grow-up-time: 1.1s;            /* the baby chameleon's flicker from small to grown */
   --dragonfly-color: #35c9c2;
   --tongue-color: #d8506c;
+
+  /* The dog on the chest */
+  --dog-speed: 1;                  /* 2 wakes up and smiles twice as fast */
 
   /* Palm reader's neon sign */
   --palm-color: #76be16;

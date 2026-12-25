@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createDeck } from '../public/js/deck.js';
+import { wakeUp } from '../public/js/dog.js';
 import { zigzag } from '../public/js/dragonfly-path.js';
 import { createPath } from '../public/js/path.js';
 
@@ -56,4 +57,12 @@ test('a path measures distance, slope and the closest point', () => {
   assert.deepEqual([path.at(50).x, path.at(50).y], [30, 20]);
   assert.equal(path.at(60).angle, Math.PI / 2);
   assert.equal(path.nearest([33, 10]), 40);
+});
+
+test('the dog wakes, smiles and goes back to sleep without skipping a frame', () => {
+  const frames = wakeUp({ lift: [0, 8], pant: [8, 9, 10, 11] });
+  assert.equal(frames[0], 0);
+  assert.equal(frames[frames.length - 1], 0);
+  assert.equal(Math.max(...frames), 11);
+  frames.slice(1).forEach((frame, i) => assert.ok(Math.abs(frame - frames[i]) <= 1));
 });

@@ -30,9 +30,9 @@ function place(element, x, y, w, h) {
 /**
  * Lays out the pictures and keeps them laid out as the window changes.
  * onLayout(scene) runs after every change so the live layers can follow.
- * The chameleons' Santa hats are only loaded when they are worn.
+ * The chameleons' Santa hats and the elf are only loaded when they are out.
  */
-export async function createStage(onLayout, { hats }) {
+export async function createStage(onLayout, { hats, elf }) {
   const stage = $('stage');
   const layout = await (await fetch('art/layout.json')).json();
   let request = 0;
@@ -54,6 +54,7 @@ export async function createStage(onLayout, { hats }) {
     cropped('tree', positions.tree);
     cropped('vines', positions.vines);
     cropped('fire-front', positions.fire_front);
+    cropped('elf', positions.elf);
     onLayout({
       view, width, height, scale, positions, roomReady,
       density: Math.min(window.devicePixelRatio || 1, MAX_DENSITY),
@@ -85,6 +86,8 @@ export async function createStage(onLayout, { hats }) {
       'shelf-chameleon-strip': load(art.shelfChameleon), 'table-chameleon-strip': load(art.tableChameleon),
       'baby-chameleon-strip': load(art.babyChameleon),
       tree: load(art.tree), vines: load(art.vines), 'fire-front': load(art.fireFront),
+      'dog-strip': load(art.dog),
+      ...(elf && { elf: load(art.elf) }),
       ...(hats && { 'shelf-chameleon-hat': load(art.shelfHat), 'table-chameleon-hat': load(art.tableHat), 'baby-chameleon-hat': load(art.babyHat) }),
     };
     const showRoom = async () => {
@@ -105,6 +108,9 @@ export async function createStage(onLayout, { hats }) {
     roomReady = showing;
     arrange(view);
   }
+
+  // The room is wider than the window. Browsers may scroll it to reach a button.
+  stage.addEventListener('scroll', () => { stage.scrollLeft = 0; stage.scrollTop = 0; });
 
   let queued = false;
   window.addEventListener('resize', () => {
