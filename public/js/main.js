@@ -1,4 +1,5 @@
 import { createBackgroundCandles } from './background-candles.js';
+import { showCloudsAndFog } from './clouds-and-fog.js';
 import { createFire } from './fire.js';
 import { createFlame } from './flame.js';
 import { buildGreeting } from './greeting.js';
@@ -15,6 +16,7 @@ import { createStringLights } from './string-lights.js';
 import { createTableChameleon } from './table-chameleon.js';
 import { createTarot } from './tarot.js';
 import { getVisitor } from './visitor.js';
+import { followWeather } from './weather.js';
 import { createWheel } from './wheel.js';
 import { createSpookyMessages, showGreeting } from './words.js';
 
@@ -28,7 +30,7 @@ const currentTime = () => (Number.isNaN(pretend) ? Date.now() : pretend + Date.n
 
 const flame = createFlame();
 const sky = config.sky ? createSky(currentTime) : null;
-const weather = config.sky ? createSnowAndRain(config.weather) : null;
+const weather = config.sky ? createSnowAndRain() : null;
 const fire = config.fire ? createFire() : null;
 const miniLights = config.stringLights ? createMiniLights() : null;
 const stringLights = config.stringLights ? createStringLights() : null;
@@ -41,7 +43,12 @@ let tarot = null;
 let spooky = null;
 let scene = null;
 
-if (!config.sky) $('sky').style.display = 'none';
+if (weather) {
+  followWeather(config.weather, (now) => {
+    weather.show(now);
+    showCloudsAndFog(now);
+  });
+} else $('sky').style.display = 'none';
 if (!config.fire) $('fire-glow').style.display = 'none';
 
 function onLayout(next) {

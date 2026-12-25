@@ -1,10 +1,8 @@
 import { seeded } from './noise.js';
 import { cssNumber, cssText } from './settings.js';
 import { skyBand } from './sky.js';
-import { liveWeather } from './weather.js';
 
 const TILE = 256;                  // pixels in the painted picture, which repeats
-const CHECK_EVERY = 10 * 60 * 1000;
 
 // Far to near. "size" is how wide the repeating picture is shown, in room picture
 // pixels, and "time" is how many seconds it takes to fall by its own height.
@@ -72,10 +70,9 @@ const rainTile = ({ count, length, alpha }, i, color) => tile(57 + i * 17, (rand
 
 /**
  * Snow or rain outside the windows. Repeating pictures slide past in plain CSS,
- * which keeps it smooth on older devices. The setting is "live", "snow", "rain"
- * or "clear".
+ * which keeps it smooth on older devices.
  */
-export function createSnowAndRain(setting) {
+export function createSnowAndRain() {
   const root = document.getElementById('weather');
   let scene = null;
   let shown = '';
@@ -98,7 +95,7 @@ export function createSnowAndRain(setting) {
     root.className = kind;
     const snowing = kind === 'snow';
     // Light snow or rain leaves out the nearest layer. Heavy falls faster.
-    layers = kind === 'clear' ? [] : (snowing ? SNOW : RAIN).slice(0, light && !heavy ? 2 : 3);
+    layers = kind === 'dry' ? [] : (snowing ? SNOW : RAIN).slice(0, light && !heavy ? 2 : 3);
     const color = cssText(snowing ? '--snow-color' : '--rain-color');
     const speed = cssNumber(snowing ? '--snow-speed' : '--rain-speed') * (heavy ? 1.5 : 1);
     layers.forEach((layer, i) => {
@@ -113,14 +110,5 @@ export function createSnowAndRain(setting) {
     if (scene) layout(scene);
   }
 
-  async function check() {
-    if (!document.hidden) show(await liveWeather());
-  }
-
-  if (setting === 'live') {
-    check();
-    setInterval(check, CHECK_EVERY);
-  } else show({ kind: setting });
-
-  return { layout };
+  return { layout, show };
 }

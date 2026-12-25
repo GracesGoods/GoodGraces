@@ -10,7 +10,7 @@ const WITCH_SPEED = 85;        // picture pixels a second
 const $ = (id) => document.getElementById(id);
 
 /** A small seamless strip of cloud. It is scaled up, which suits something blurry. */
-function cloudTile(seed, cover) {
+function cloudTile(seed, cover, shade = 1) {
   const w = 384, h = 96;
   const canvas = document.createElement('canvas');
   canvas.width = w;
@@ -25,9 +25,9 @@ function cloudTile(seed, cover) {
       for (const [sample, sx, sy, weight] of layers) value += sample(x * sx, y * sy) * weight;
       const thick = Math.max(0, Math.min(1, (value - (1 - cover)) / 0.3));
       const i = (y * w + x) * 4;
-      image.data[i] = 92 + thick * 40;
-      image.data[i + 1] = 84 + thick * 36;
-      image.data[i + 2] = 138 + thick * 40;
+      image.data[i] = (92 + thick * 40) * shade;
+      image.data[i + 1] = (84 + thick * 36) * shade;
+      image.data[i + 2] = (138 + thick * 40) * shade;
       image.data[i + 3] = thick * thick * (3 - 2 * thick) * 190;
     }
   }
@@ -86,6 +86,8 @@ export function createSky(currentTime) {
   let scene = null;
   let flying = false;
 
+  $('overcast').style.backgroundImage = `url(${cloudTile(47, 0.7, 0.62)})`;
+  $('fog-bank').style.backgroundImage = `url(${cloudTile(29, 0.6, 0.95)})`;
   $('clouds-far').style.backgroundImage = `url(${cloudTile(11, 0.52)})`;
   $('clouds-near').style.backgroundImage = `url(${cloudTile(83, 0.44)})`;
 
@@ -96,7 +98,7 @@ export function createSky(currentTime) {
     const height = (bottom - top) * scale;
     const skyTop = inRoom(0, top)[1];
     scene = { ...next, height };
-    Object.assign($('sky').style, { top: `${skyTop}px`, height: `${height}px` });
+    for (const id of ['sky', 'fog']) Object.assign($(id).style, { top: `${skyTop}px`, height: `${height}px` });
 
     // Stars are placed across the whole picture, so a wider window reveals more.
     const stars = $('stars');
@@ -126,7 +128,7 @@ export function createSky(currentTime) {
       left: `${x - size * pad / 2}px`, top: `${y - skyTop - size * pad / 2}px`,
     });
 
-    [['clouds-far', 4, 150], ['clouds-near', 5.5, 95]].forEach(([id, wide, seconds]) => {
+    [['overcast', 6, 210], ['fog-bank', 5, 120], ['clouds-far', 4, 150], ['clouds-near', 5.5, 95]].forEach(([id, wide, seconds]) => {
       $(id).style.setProperty('--tile', `${Math.round(height * wide)}px`);
       $(id).style.setProperty('--drift-time', `${seconds}s`);
     });

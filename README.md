@@ -28,7 +28,7 @@ The test switches also work in the address bar, for one visit at a time:
 | `/?alwaysPlayIntro=1` | Plays the dark opening again. It normally plays once per browser session. |
 | `/?skipGreeting=1&alwaysPlayIntro=1` | Goes straight to the spooky messages |
 | `/?stringLights=0&sign=0&candle=0` | Turns those features off |
-| `/?weather=snow` | Makes it snow. Also `rain` and `clear`. Normally it follows the live weather in Salem. |
+| `/?weather=light snow and fog` | Shows the weather you describe. Try `clear`, `partly cloudy`, `cloudy`, `fog` or `heavy rain`. Normally it follows the live weather in Salem. |
 | `/?santaHats=on` | Puts the Santa hats on, or `off`. Normally they appear in December. |
 | `/?fire=0` | Puts out the fireplace |
 | `/?visitor=tomorrow&alwaysPlayIntro=1` | Greets a made-up visitor with a reading tomorrow |
@@ -47,7 +47,7 @@ and the table to the bottom. Nothing is stretched: a wider window shows more of 
 `public/js/art.js` lists the picture files. **The current pictures are stand-ins** from room version 4, which is not final yet.
 
 The weather comes from the US National Weather Service, which is free and needs no key. The page asks the
-station at Beverly airport, then Boston, every 10 minutes. If neither answers, the sky stays dry.
+station at Beverly airport, then Boston, every 10 minutes. If neither answers, the sky is dry and partly cloudy.
 
 ## Not connected yet
 

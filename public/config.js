@@ -11,8 +11,9 @@ export default {
   spookyMessages: true,
   fire: true,
 
-  // Outside the windows: "live" follows the weather in Salem. To see one now, use
-  // "snow", "rain" or "clear".
+  // Outside the windows: "live" follows the weather in Salem. To see something
+  // else, describe it: "clear", "partly cloudy", "cloudy", "fog", "light snow", or
+  // "heavy rain and fog".
   weather: 'live',
 
   // The chameleons' Santa hats: "december", "on" or "off".

@@ -34,7 +34,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 #stage img { display: block; max-width: none; }
 
 /* Only the room itself takes clicks. */
-#stage > canvas, #tree, #weather, #vines, #fire-front, #lamps, #beam, #candlelight, #flame-glow, #greeting, #spooky, #palm-neon, #tongue, #dragonfly { pointer-events: none; }
+#stage > canvas, #tree, #fog, #weather, #vines, #fire-front, #lamps, #beam, #candlelight, #flame-glow, #greeting, #spooky, #palm-neon, #tongue, #dragonfly { pointer-events: none; }
 
 /* Everything is painted beneath this from the start, so removing it lights the
    whole room within a single frame. */
@@ -51,6 +51,15 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   width: calc(100% + var(--tile));
   animation: drift var(--drift-time) linear infinite paused;
 }
+/* The weather sets how much of these shows, from 0 to 1. */
+.clouds, #fog { transition: opacity 3s; }
+#clouds-far, #clouds-near { opacity: var(--clouds-now, 1); }
+#overcast { opacity: calc(var(--overcast-now, 0) * var(--overcast-thickness)); background-color: var(--overcast-color); }
+#fog {
+  left: 0; width: 100%; overflow: hidden; opacity: calc(var(--fog-now, 0) * var(--fog-thickness));
+  background: linear-gradient(transparent, var(--fog-color) 85%);
+}
+#fog-bank { position: absolute; }
 @keyframes drift { from { transform: translateX(calc(-1 * var(--tile))); } to { transform: none; } }
 #witch { top: 0; left: 0; display: none; }
 #witch svg { display: block; width: 100%; height: 100%; }

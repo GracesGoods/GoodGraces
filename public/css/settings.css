@@ -48,6 +48,12 @@
   --rain-color: #bcd0ff;
   --rain-speed: 1;
 
+  /* Clouds and fog outside the windows */
+  --overcast-color: #2a283f;
+  --overcast-thickness: 0.88;      /* 0 to 1, how much a fully gray sky hides the moon and stars */
+  --fog-color: #7f7d96;
+  --fog-thickness: 0.8;            /* 0 to 1, at its thickest */
+
   /* Fireplace and lamp */
   --fire-brightness: 1;            /* 0 to 1 */
   --fire-speed: 1;
