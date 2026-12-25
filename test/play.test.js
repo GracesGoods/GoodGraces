@@ -60,9 +60,13 @@ test('a path measures distance, slope and the closest point', () => {
 });
 
 test('the dog wakes, smiles and goes back to sleep without skipping a frame', () => {
-  const frames = wakeUp({ lift: [0, 8], pant: [8, 9, 10, 11] });
+  const layout = JSON.parse(readFileSync(site('art/layout.json')));
+  Object.values(layout.views).forEach(({ dog }) => checkWakeUp(wakeUp(dog)));
+});
+
+function checkWakeUp(frames) {
   assert.equal(frames[0], 0);
   assert.equal(frames[frames.length - 1], 0);
   assert.equal(Math.max(...frames), 11);
   frames.slice(1).forEach((frame, i) => assert.ok(Math.abs(frame - frames[i]) <= 1));
-});
+}

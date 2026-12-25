@@ -6,10 +6,9 @@ const FRAME_TIME = 90;   // milliseconds
 const PANTS = 4;         // how many times his tongue goes in and out
 
 /** The frames of one wake-up, in order: head up, a panting smile, and back to sleep. */
-export function wakeUp({ lift: [asleep, up], pant }) {
-  const rising = Array.from({ length: up - asleep + 1 }, (_, i) => asleep + i);
+export function wakeUp({ lift, pant }) {
   const breath = [...pant, ...pant.slice(1, -1).reverse()];
-  return [...rising, ...Array.from({ length: PANTS }, () => breath).flat(), ...rising.reverse()];
+  return [...lift, ...Array.from({ length: PANTS }, () => breath).flat(), ...[...lift].reverse()];
 }
 
 /** The dog asleep on the chest. A click wakes him for a smile. */
