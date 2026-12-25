@@ -83,8 +83,9 @@ export async function createStage(onLayout, { hats }) {
       'wheel-face': load(art.wheel), 'wheel-glow': load(art.symbols),
       'palm-neon': load(art.palm),
       'shelf-chameleon-strip': load(art.shelfChameleon), 'table-chameleon-strip': load(art.tableChameleon),
+      'baby-chameleon-strip': load(art.babyChameleon),
       tree: load(art.tree), vines: load(art.vines), 'fire-front': load(art.fireFront),
-      ...(hats && { 'shelf-chameleon-hat': load(art.shelfHat), 'table-chameleon-hat': load(art.tableHat) }),
+      ...(hats && { 'shelf-chameleon-hat': load(art.shelfHat), 'table-chameleon-hat': load(art.tableHat), 'baby-chameleon-hat': load(art.babyHat) }),
     };
     const showRoom = async () => {
       const ready = await Promise.all(Object.entries(pictures).map(async ([id, src]) => [id, await src]));

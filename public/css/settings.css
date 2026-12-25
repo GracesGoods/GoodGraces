@@ -92,6 +92,7 @@
   /* Chameleons */
   --chameleon-walk-speed: 1;       /* 2 is twice as fast */
   --dragonfly-speed: 1;
+  --grow-up-time: 1.1s;            /* the baby chameleon's flicker from small to grown */
   --dragonfly-color: #35c9c2;
   --tongue-color: #d8506c;
 

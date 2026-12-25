@@ -9,8 +9,9 @@
 // palm   only the lit tubes of the palm reader's neon sign
 // shelfChameleon  walking frames side by side; layout.json says how many
 // tableChameleon  10 frames side by side, from asleep to head up
-// shelfHat, tableHat  the Santa hats alone, frame for frame like the chameleons
-// candlelitHat  the sleeping chameleon's hat by candlelight, cropped like the candle picture
+// babyChameleon   the same 10 frames of it as a baby, before it eats a dragonfly
+// shelfHat, tableHat, babyHat  the Santa hats alone, frame for frame like the chameleons
+// candlelitHat  the sleeping baby chameleon's hat by candlelight, cropped like the candle picture
 // tree, vines   outside the windows, behind and in front of the snow and rain
 // fireFront     whatever stands in front of the flames in the fireplace
 //
@@ -29,6 +30,8 @@ export const ART = {
     tableChameleon: 'art/table-chameleon-wide.webp',
     shelfHat: 'art/shelf-chameleon-hat-wide.webp',
     tableHat: 'art/table-chameleon-hat-wide.webp',
+    babyChameleon: 'art/table-chameleon-baby-wide.webp',
+    babyHat: 'art/table-chameleon-baby-hat-wide.webp',
     candlelitHat: 'art/candlelit-hat-wide.webp',
     tree: 'art/tree-wide.webp',
     vines: 'art/vines-wide.webp',
@@ -46,6 +49,8 @@ export const ART = {
     tableChameleon: 'art/table-chameleon-phone.webp',
     shelfHat: 'art/shelf-chameleon-hat-phone.webp',
     tableHat: 'art/table-chameleon-hat-phone.webp',
+    babyChameleon: 'art/table-chameleon-baby-phone.webp',
+    babyHat: 'art/table-chameleon-baby-hat-phone.webp',
     candlelitHat: 'art/candlelit-hat-phone.webp',
     tree: 'art/tree-phone.webp',
     vines: 'art/vines-phone.webp',

@@ -163,6 +163,7 @@ button.board, a.board { cursor: pointer; }
 .critter:focus-visible { outline: 2px solid #fff; }
 #candlelight img { top: 0; left: 0; width: 100%; height: 100%; }
 .critter img { top: 0; left: 0; height: 100%; }
+#table-chameleon span { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 #shelf-chameleon { top: 0; left: 0; }
 #tongue { top: 0; left: 0; width: 100%; height: 100%; display: none; }
 #tongue line { stroke: var(--tongue-color); stroke-linecap: round; }
