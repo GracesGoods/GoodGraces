@@ -27,7 +27,7 @@
   --spooky-delay: 2s;              /* greeting gone, then the first message */
   --spooky-fade-time: 1s;
   --spooky-blur: 12px;
-  --spooky-time-per-character: 0.05s;
+  --spooky-time-per-character: 0.08s;
   --spooky-gap: 2s;                /* one message gone, then the next */
   --spooky-quick-fade-time: 0.3s;  /* when the visitor clicks or taps */
 
