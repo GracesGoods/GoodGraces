@@ -1,0 +1,52 @@
+# Good Graces
+
+The homepage for a tarot reading business in Salem, Massachusetts.
+
+## See it on your computer
+
+You need [Node.js](https://nodejs.org) 20 or newer. In this folder, run:
+
+```bash
+npm start
+```
+
+Then open http://localhost:3000. There is nothing to install first. Press Ctrl+C to stop.
+
+## Change how it looks
+
+- **Colors, fonts, brightness, speeds and pauses:** `public/css/settings.css`
+- **Spooky messages:** `public/data/spooky-messages.json`
+- **Turning features on or off for testing:** `public/config.js`
+
+The test switches also work in the address bar, for one visit at a time:
+
+| Address | What it does |
+|---|---|
+| `/?alwaysPlayIntro=1` | Plays the dark opening again. It normally plays once per browser session. |
+| `/?skipGreeting=1&alwaysPlayIntro=1` | Goes straight to the spooky messages |
+| `/?stringLights=0&sign=0&candle=0` | Turns those features off |
+| `/?visitor=tomorrow&alwaysPlayIntro=1` | Greets a made-up visitor with a reading tomorrow |
+| `/?pretendNow=2026-10-31T20:00:00-04:00` | Shows the moon and greeting for that moment |
+
+Made-up visitors: `none`, `new`, `newInSalem`, `returning`, `returningInSalem`, `nickname`, `recent`,
+`threeMonths`, `longAgo`, `ready`, `today`, `tomorrow`, `later`.
+
+## How the room works
+
+The room is a set of still pictures made in Blender, stacked with live layers. The sky is behind the
+clear window glass. The string lights, neon sign and flame are in front. The beam is fixed to the top of the window
+and the table to the bottom. Nothing is stretched: a wider window shows more of the room.
+
+`public/art/layout.json` is exported from Blender and says where the candle, sign, windows and bulbs are.
+`public/js/art.js` lists the picture files. **The current pictures are stand-ins** made from the gray room layout.
+
+## Not connected yet
+
+Google sign-in, the visitor database, the name check and visitor location. `public/js/visitor.js` marks
+where they go. The greeting rules in `public/js/greeting.js` are ready for the server to use.
+
+## Tests
+
+`npm test` checks every greeting, the Salem date rules, the moon phases and that the room covers every window size.
+
+Fonts: IM Fell English (SIL Open Font License) and Yellowtail (Apache License 2.0). Licenses are in `public/fonts/`.

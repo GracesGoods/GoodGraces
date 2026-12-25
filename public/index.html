@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Good Graces</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main id="stage">
+    <div id="sky" aria-hidden="true">
+      <canvas id="stars"></canvas>
+      <canvas id="moon"></canvas>
+      <div id="clouds-far" class="clouds"></div>
+      <div id="witch">
+        <svg viewBox="0 0 120 70" fill="#05040d">
+          <path d="M2 52 Q30 44 118 38 L118 41 Q40 49 6 57 Z"/>
+          <path d="M34 47 Q14 42 0 48 L5 52 L-1 55 L6 57 L2 62 Q20 62 36 51 Z"/>
+          <path d="M44 48 Q34 40 22 40 Q36 34 45 25 Q52 17 62 20 Q70 23 71 32 L88 38 L87 41 L70 38 Q69 45 74 50 L82 61 L77 63 L64 51 Q54 52 44 48 Z"/>
+          <path d="M60 21 Q57 11 66 9 Q75 9 75 16 L80 18 L75 20 Q72 25 66 24 Z"/>
+          <path d="M53 13 Q66 14 82 7 Q74 5 71 4 Q66 -3 52 0 Q60 3 61 8 Z"/>
+        </svg>
+      </div>
+      <div id="clouds-near" class="clouds"></div>
+    </div>
+    <img id="room" alt="">
+    <img id="beam" alt="">
+    <h1 id="sign" data-text="Good Graces"><span>Good Graces</span></h1>
+    <canvas id="string-lights" aria-hidden="true"></canvas>
+    <div id="darkness"></div>
+    <img id="candlelight" alt="">
+    <canvas id="flame-glow" aria-hidden="true"></canvas>
+    <canvas id="flame" aria-hidden="true"></canvas>
+    <div id="greeting" aria-live="polite"></div>
+    <p id="spooky" class="ghostly" style="margin:0"></p>
+  </main>
+</body>
+</html>

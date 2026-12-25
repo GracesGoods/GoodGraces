@@ -1,0 +1,102 @@
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../fonts/im-fell-english.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
+  font-family: "IM Fell English";
+  font-style: italic;
+  src: url("../fonts/im-fell-english-italic.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
+  font-family: "Yellowtail";
+  src: url("../fonts/yellowtail.woff2") format("woff2");
+  font-display: block;
+}
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+
+/* The stage always fills the window. Its layers, back to front:
+   sky, room, beam, sign, string lights, darkness, candlelit table, flame, words. */
+#stage {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#stage > *, #stage img { position: absolute; }
+#stage img { display: block; max-width: none; }
+
+/* Everything is painted beneath this from the start, so removing it lights the
+   whole room within a single frame. */
+#darkness { top: 0; right: 0; bottom: 0; left: 0; background: #000; }
+.lit #darkness, .lit #candlelight { display: none; }
+
+/* Sky */
+#sky { left: 0; width: 100%; overflow: hidden; background: linear-gradient(#0b0a24, #1c1740 60%, #352654); }
+#sky > * { position: absolute; }
+#stars { top: 0; left: 0; width: 100%; height: 100%; }
+.clouds {
+  top: 0; left: 0; height: 100%;
+  background-repeat: repeat-x; background-size: var(--tile) 100%;
+  width: calc(100% + var(--tile));
+  animation: drift var(--drift-time) linear infinite paused;
+}
+@keyframes drift { from { transform: translateX(calc(-1 * var(--tile))); } to { transform: none; } }
+#witch { top: 0; left: 0; display: none; }
+#witch svg { display: block; width: 100%; height: 100%; }
+
+/* Neon sign */
+#sign {
+  z-index: 0; /* keeps the letters' own layering inside the sign, beneath the darkness */
+  margin: 0; white-space: nowrap; line-height: 1;
+  font-family: var(--sign-font); font-weight: 400;
+  color: #fff; transform-origin: 0 0;
+}
+#sign span { position: relative; z-index: 1; display: block; opacity: var(--sign-brightness); text-shadow: 0 0 0.03em var(--sign-color), 0 0 0.09em var(--sign-color); }
+#sign::before {                    /* halo on the wood */
+  content: ""; position: absolute; top: -110%; right: -22%; bottom: -130%; left: -22%;
+  color: var(--sign-color); opacity: calc(var(--sign-brightness) * 0.5);
+  background: radial-gradient(closest-side, currentColor, transparent);
+}
+#sign::after {                     /* glow around the letters, the part that hums */
+  content: attr(data-text); position: absolute; top: 0; left: 0;
+  color: transparent; opacity: var(--sign-brightness);
+  text-shadow: 0 0 0.16em var(--sign-color), 0 0 0.4em var(--sign-color), 0 0 0.8em var(--sign-color);
+  animation: hum 5s linear infinite paused;
+}
+@keyframes hum {
+  0%, 41%, 44%, 78%, 100% { opacity: var(--sign-brightness); }
+  42.5%, 80% { opacity: calc(var(--sign-brightness) * 0.75); }
+  60% { opacity: calc(var(--sign-brightness) * 0.9); }
+}
+
+/* No decorative animation runs until the room is lit. */
+.lit .clouds, .lit #sign::after { animation-play-state: running; }
+
+/* Candle */
+#candlelight, #flame-glow, #flame { opacity: 0; will-change: opacity; }
+
+/* Words */
+#greeting {
+  top: 30%; left: 50%; width: 88%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font: var(--greeting-size)/1.35 var(--greeting-font);
+  color: var(--greeting-color);
+}
+#greeting p { margin: 0; text-wrap: balance; }
+#spooky {
+  top: 0; left: 0; text-align: center; text-wrap: balance;
+  font: italic var(--spooky-size)/1.3 var(--spooky-font);
+  color: var(--spooky-color);
+}
+.ghostly {
+  opacity: 0; filter: blur(var(--blur));
+  transition: opacity var(--fade-time) ease-in-out, filter var(--fade-time) ease-in-out;
+}
+.ghostly.visible { opacity: 1; filter: blur(0); }
+#greeting .ghostly { --fade-time: var(--greeting-fade-time); --blur: var(--greeting-blur); }
+#spooky { --fade-time: var(--spooky-fade-time); --blur: var(--spooky-blur); }
+#spooky.hurried { --fade-time: var(--spooky-quick-fade-time); }

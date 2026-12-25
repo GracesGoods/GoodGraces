@@ -1,0 +1,27 @@
+// Test switches.
+//
+// Change a value here, or override it for one visit in the address bar:
+//   http://localhost:3000/?skipGreeting=1&stringLights=0
+// Use 1 or 0 for on or off.
+export default {
+  candle: true,
+  stringLights: true,
+  sign: true,
+  sky: true,
+  spookyMessages: true,
+
+  // Go straight from the candle lighting to the spooky messages.
+  skipGreeting: false,
+
+  // The dark opening normally plays once per browser session.
+  // Turn this on to see it on every page load.
+  alwaysPlayIntro: false,
+
+  // Which made-up visitor to greet. See js/test-visitors.js for the names.
+  // "none" is somebody who has not signed in.
+  visitor: 'none',
+
+  // Pretend it is another moment, such as "2026-10-31T20:00:00-04:00".
+  // Affects the greeting and the moon.
+  pretendNow: '',
+};

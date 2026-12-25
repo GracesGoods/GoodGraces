@@ -1,0 +1,43 @@
+/* Every visual setting for the homepage. Times take s or ms. */
+:root {
+  /* Opening */
+  --opening-darkness: 1s;          /* before the candle lights */
+  --greeting-delay: 2s;            /* candle lights, then the greeting starts */
+  --blowout-darkness: 2s;          /* pure darkness between blowing out and lights on */
+
+  /* Candle */
+  --candle-brightness: 0.9;        /* 0 to 1, light on the table before the room lights up */
+  --candle-flicker-speed: 1;       /* 2 is twice as fast */
+  --candle-flicker-amount: 0.22;   /* 0 is steady, 1 is wild */
+  --candle-glow-color: #ff9a3c;
+
+  /* Greeting */
+  --greeting-font: "IM Fell English", Georgia, serif;
+  --greeting-size: clamp(26px, 1.6vw + 1.6vh + 8px, 60px);
+  --greeting-color: #ece6ff;
+  --greeting-fade-time: 1s;
+  --greeting-blur: 14px;
+  --greeting-pause: 2s;            /* between one line and the next */
+  --greeting-hold: 5s;             /* after the last line is fully visible */
+
+  /* Spooky messages */
+  --spooky-font: "IM Fell English", Georgia, serif;
+  --spooky-size: clamp(20px, 1vw + 1vh + 6px, 40px);
+  --spooky-color: #ffffff;
+  --spooky-delay: 2s;              /* greeting gone, then the first message */
+  --spooky-fade-time: 1s;
+  --spooky-blur: 12px;
+  --spooky-time-per-character: 0.05s;
+  --spooky-gap: 2s;                /* one message gone, then the next */
+  --spooky-quick-fade-time: 0.3s;  /* when the visitor clicks or taps */
+
+  /* String lights: any number of colors, separated by commas */
+  --string-light-colors: #ff7a1a, #a24bff, #3ddc5a;
+  --string-light-interval: 0.5s;
+  --string-light-brightness: 1;    /* 0 to 1 */
+
+  /* Neon sign */
+  --sign-font: "Yellowtail", cursive;
+  --sign-color: #ff2d8a;
+  --sign-brightness: 1;            /* 0 to 1 */
+}
